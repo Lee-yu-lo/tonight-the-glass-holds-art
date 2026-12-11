@@ -2,7 +2,7 @@
 
 > **一行结论：色板、色温、玻璃、颗粒、暗部五项全部达标**（四项必过自测全过：1280 / 390 两端无横向溢出、控制台 0 报错、0 外部请求、六级降级与「减弱动效」正常）。
 
-改的只有一个文件：`index.html`（单文件、无构建步骤）。共 **347** 处改动：手工 38 处 + 颜色字面量自动归并 221 组。全部由 `art_pass.py` 从原版逐条断言命中后生成，可复跑。
+改的只有一个文件：`index.html`（单文件、无构建步骤）。共 **350** 处改动：手工 41 处 + 颜色字面量自动归并 221 组。全部由 `art_pass.py` 从原版逐条断言命中后生成，可复跑。
 
 ## 一、规格落地对照
 
@@ -399,13 +399,19 @@
 
 - **`r3engine › applyStageLight()`**
   - 原值：`/* ---------- 阶段灯光联动 ---------- */ function applyStageLight(){ if(!R.ready\|\|!R.lights) return; var dim=0,hue=0; try{ var cs=getComputedStyle(document.documentElement); dim=parseFloat(cs.getPropertyValue('--stage-dim'))\|\| …`
-  - 新值：`/* ---------- 阶段灯光联动（ART-PASS：按色温阶梯六档）---------- */ var _artWarm = new THREE.Color(0xe0b877), _artCold = new THREE.Color(0x8bb2d2); function applyStageLight(){ if(!R.ready\|\|!R.lights) return; var warm=0.88,cold=0.12,lift=0.10, dark=false; try{ var cs=getComput …`
+  - 新值：`/* ---------- 阶段灯光联动（ART-PASS：按色温阶梯六档）---------- */ var _artWarm = new THREE.Color(0xe0b877), _artCold = new THREE.Color(0x8bb2d2); function applyStageLight(){ if(!R.ready\|\|!R.lights) return; try{ artTierLite(); }catch(e){} /* ART-PASS：降级档位变化时卸掉 / 恢复法线与粗糙度贴图（随 …`
 
-### 材质包浆：鎏金线脚、铜件、旧木、纸张
+### 材质：载入 7 组 CC0 扫描贴图（零外部请求）
+
+- **`r3engine › loadModel()`**
+  - 原值：`R.model.traverse(function(o){ if(o.isMesh && o.material){`
+  - 新值：`artTextures(); /* ART-PASS：载入内嵌 CC0 扫描材质 */ R.model.traverse(function(o){ if(o.isMesh && o.material){`
+
+### 材质：反照率 / 法线 / 粗糙度三张贴图，盒式坐标按米铺
 
 - **`r3engine › loadModel()`**
   - 原值：`o.material.envMapIntensity = 0.5;`
-  - 新值：`o.material.envMapIntensity = 0.5; try{ artMaterials(o); }catch(err){} /* ART-PASS：材质包浆 */`
+  - 新值：`o.material.envMapIntensity = 0.5; try{ artMaterials(o); }catch(err){} /* ART-PASS：真实扫描材质 + 真实尺度贴图坐标 */`
 
 ### 玻璃母题：边棱高光 / 内侧痕迹 / 人物倒影
 
@@ -435,7 +441,7 @@
 
 - **`r3engine › 新增 ART 段`**
   - 原值：`window.R3={`
-  - 新值：`/* ========================================================================== ART-PASS v20261212 —— 三维侧美术：材质包浆 / 玻璃反射 / 分档灯光同步 只改绘制与灯光，不碰模型几何、热点语义、行走与叙事。 ========================================================================== */ var ART = {noise:null, glass …`
+  - 新值：`/* ========================================================================== ART-PASS v20261212b —— 三维侧美术：真实扫描材质 / 玻璃反射 / 分档灯光同步 只改绘制与灯光，不碰模型几何、热点语义、行走与叙事。 材质：7 组 CC0 扫描材质（ambientCG），反照率 / 法线(或凹凸) / 粗糙度三张贴图， 内嵌在 <script id="art-tex"> 里，零外部请求；按真实尺度做盒式贴图坐标。 === …`
 
 ### 色板 token 化：裂纹红
 
@@ -450,17 +456,43 @@
 
 - **`r3engine › window.R3`**
   - 原值：`debugInfo:function(){return {monaMesh:R.debug.monaMesh\|\|null,monaTextured:!!R.debug.monaTextured,monaErr:R.debug.monaErr\|\|null,on:R.on,ready:R.ready};},`
-  - 新值：`debugInfo:function(){return {monaMesh:R.debug.monaMesh\|\|null,monaTextured:!!R.debug.monaTextured,monaErr:R.debug.monaErr\|\|null,on:R.on,ready:R.ready};}, /* ART-PASS：只读验收探针 —— 玻璃层与分档灯光的当前状态 */ art:function(){var mn=R.scene?R.scene.getObjectByName('mona_canvas') …`
+  - 新值：`debugInfo:function(){return {monaMesh:R.debug.monaMesh\|\|null,monaTextured:!!R.debug.monaTextured,monaErr:R.debug.monaErr\|\|null,on:R.on,ready:R.ready};}, /* ART-PASS：只读验收探针 —— 玻璃层与分档灯光的当前状态 */ art:function(){return {glass:!!ART.glass,edges:ART.glass?ART.glass.e …`
+
+### 材质：7 组 CC0 扫描贴图内嵌（ambientCG，CC0 1.0）
+
+- **`index.html › <script id="art-tex">`**
+  - 原值：`</body> </html>`
+  - 新值：`<script type="application/json" id="art-tex">{"floor": {"id": "WoodFloor064", "use": "深色拼花木地板 —— 各房间地面", "url": "https://ambientcg.com/view?id=WoodFloor064", "license": "CC0 1.0", "map": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQY …`
+
+### 材质授权声明：新增 7 组 CC0 材质（原声明逐字保留）
+
+- **`素材来源与授权清单`**
+  - 原值：`<li>四名角色立绘 · AI 生成影像 · 虚构人物，不指涉真实个人</li>`
+  - 新值：`<li>四名角色立绘 · AI 生成影像 · 虚构人物，不指涉真实个人</li> <li>三维展厅材质 · 7 组扫描材质（ambientCG，CC0 1.0 公有领域贡献，无需署名）：WoodFloor064 / PaintedPlaster017 / Wood051 / Metal007 / Metal042B / Paper003 / Fabric019 · 已内嵌，页面不向外部请求</li>`
 
 ### 版本戳
 
 - **`.brand .ver`**
   - 原值：`<span class="ver">v20261210</span>`
-  - 新值：`<span class="ver">v20261212</span>`
+  - 新值：`<span class="ver">v20261212b</span>`
 - **`.tt-ver`**
   - 原值：`v20261210 · 史实订正 · 六级降级`
-  - 新值：`v20261212 · 夜巡分镜美术对位 · 史实订正 · 六级降级`
+  - 新值：`v20261212b · 夜巡分镜美术对位 · 扫描材质 · 史实订正 · 六级降级`
 
+
+## 三之二、材质贴图清单（7 组，全部 CC0 1.0，来源 ambientCG，已内嵌，页面零外部请求）
+
+| 用途 | 材质 | 出处 | 授权 | 内嵌大小 |
+|---|---|---|---|---|
+| 深色拼花木地板 —— 各房间地面 | WoodFloor064 | https://ambientcg.com/view?id=WoodFloor064 | CC0 1.0 | 38 KB |
+| 刷漆灰泥 —— 展墙（染深绿）/ 天花 / 踢脚与门框线脚 | PaintedPlaster017 | https://ambientcg.com/view?id=PaintedPlaster017 | CC0 1.0 | 99 KB |
+| 深色 espresso 木纹 —— 公文柜、写字台、椅、木门、画框内衬 | Wood051 | https://ambientcg.com/view?id=Wood051 | CC0 1.0 | 76 KB |
+| 带划痕与凹凸的鎏金 —— 画框线脚、玻璃罩铜框、家具铜件 | Metal007 | https://ambientcg.com/view?id=Metal007 | CC0 1.0 | 46 KB |
+| 脏污黄铜 —— 门把手、五金、灯架 | Metal042B | https://ambientcg.com/view?id=Metal042B | CC0 1.0 | 83 KB |
+| 起皱纸 —— 借展函、标签纸、签字纸 | Paper003 | https://ambientcg.com/view?id=Paper003 | CC0 1.0 | 27 KB |
+| 平纹织物 —— 椅面（染暗） | Fabric019 | https://ambientcg.com/view?id=Fabric019 | CC0 1.0 | 134 KB |
+
+每张压到 512px（粗糙度 / 凹凸 256px）JPEG；原 1K 下载包由 `fetch_textures.py` 自动获取并压缩，产物 `art_tex.json`。页面「素材来源与授权」清单里追加了一条声明，原有条目逐字未动。
 ## 四、按默认处理的地方（规格未给数值，取了保守值，可改）
 
 - **纸色阶**：正文与弱化文字需要比十色更亮/更灰的颜色，规格未覆盖。保留原有四级文字色（#e7e2d7 / #a6a094 / #6d695f / #4e4b44，与暖光同色相 40°），定义为 `--t-paper / --t-ink / --t-dim / --t-dim2`，只用于文字。
@@ -468,7 +500,9 @@
 - **暖冷占比 / 暗部抬升 / 颗粒 / 浮尘的具体数值**：规格只给了方向，六档取值见 `TEMP` 表（如 2700K 暖 .88 / 冷 .12 / 抬升 .10 / 颗粒 .10 / 浮尘 .12）。
 - **轮廓光的实现**：2.5D 层是照片，无法给人物勾真轮廓，`#st-rim` 做的是地脚线光带 + 两侧边棱光；三维侧是一盏低角度冷蓝平行光，能勾到肩线、地脚线与器物边棱。
 - **色差**：没有上 SVG 位移滤镜（成本高、与 V-1 铁律冲突），只在画面左右边缘做了 5% 的暖红 / 冷蓝错位。
-- **三维人物基底色**（肤色、衣料）与旧木底色未改成十色，它们是受光物体色；十色作用于灯光、强调、墙面、金属、灯与屏。
+- **仍然是通用体的部分**：四个人物是体块人形（方盒 + 球头），这次只换了材质、没有重新建模；肤色与衣料仍是纯色。要让他们不通用，需要另做人物模型，不在这一轮范围。
+- **贴图尺度**：一张地板贴图铺 1.8 m、墙面 2.2 m、家具木纹 0.7 m、鎏金 0.35 m，按国家厅常见尺度取的，没有实测依据。
+- **染色**：规格色是 sRGB，渲染器按线性空间解释，所以染色值先转线性再乘；这一步不做，墙会亮一截、发薄荷。
 - **画心位置**：模型里内框是实心木盒，把画心包在里面；按热点 `mona` 的坐标（z=-2.72）把画心节点前移到该面，垫图与材质未动。
 - **性能**：三维场景多 2 盏灯（轮廓光、画灯）与若干透明小面，软件渲染下帧数约少 16%；真 GPU 上影响小，掉帧自适应降级仍在工作。
 

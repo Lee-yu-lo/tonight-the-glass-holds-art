@@ -1,10 +1,10 @@
-# tonight-the-glass-holds-opt · ART-PASS v20261212（美术对位版）
+# tonight-the-glass-holds-opt · ART-PASS v20261212b（美术对位版 · 扫描材质）
 
 本仓库是 [tonight-the-glass-holds-opt](https://lee-yu-lo.github.io/tonight-the-glass-holds-opt/) v20261210 的**美术层**改写版，依据《今晚玻璃还在，但信任碎了》夜巡第一人称二次分镜集（30 格 / 四幕 / 六档色温）对位。原仓库未改动；要替换上线，把本仓库的 `index.html` 覆盖过去即可。
 
 - 线上地址：**https://lee-yu-lo.github.io/tonight-the-glass-holds-art/**（微信可直接打开；首屏版本戳 `v20261212`，看到它就是本版）
 - 改了什么：见 [`changes.md`](changes.md)（逐条「文件 / 选择器或函数 / 原值 / 新值 / 对应规格」）
-- 一行结论：**色板、色温、玻璃、颗粒、暗部五项全部达标**
+- 一行结论：**色板、色温、玻璃、颗粒、暗部五项全部达标**（v20261212b：材质由程序噪声换成 7 组 CC0 真实扫描 PBR 贴图）
 
 | 项 | 改写前 | 改写后 |
 |---|---|---|
@@ -12,14 +12,18 @@
 | 色温 | S0–S5 只管压暗 / 颗粒 / 浮尘 | 六档 2700K → 5600K + 熄灯，每档同改五项 |
 | 光照 | 顶光平铺 + 冷暖二元切换 | 斜打钨丝主光 + 冷蓝轮廓光 + 画灯，补光只抬黑位 |
 | 玻璃 | 两层灰纱，画心被内框木盒挡住 | 板体减薄 + 边棱高光 + 内侧痕迹 + 人物倒影；**《蒙娜丽莎》可见** |
-| 材质 | 模型默认 | 鎏金 / 铜件发乌、旧木 / 石地 / 纸张带凹凸、深绿展墙 |
+| 材质 | 模型默认纯色，无贴图 | 7 组 CC0 扫描材质（反照率 / 法线 / 粗糙度），按真实尺度贴图：拼花木地板、刷漆灰泥深绿展墙、深色旧木、带划痕鎏金、脏污黄铜、起皱纸、平纹织物；金属带环境反射 |
 | 后期 | 单一颗粒 | 颗粒 96 → 220px 分档、暗角减轻、边缘微色差 |
 
 **没动的**：剧情文本、四个结局与信任值逻辑、房间拓扑与热点语义、5.4 cm 标注、授权声明、《蒙娜丽莎》C2RMF 公有领域垫图、调查者不露正脸、六级降级与「减弱动效」、零外部请求。
 
 **自测**（`verify.js` / `static_check.py` / `narrative_smoke.js`）：1280 与 390 两端无横向溢出、控制台 0 报错、0 外部请求、六级降级与减弱动效正常；叙事节点 40/40 逐字一致，内联资产 19/19 哈希一致。
 
-**工具**（开发用，页面运行不依赖）：`art_pass.py`（从原版 index.html 生成改写，可复跑）、`gen_changes.py`、`static_check.py`、`verify.js`、`narrative_smoke.js`、`preview.js`；后四个需要本机 `playwright-core` 与 Chrome，路径按需改。
+**材质授权**：ambientCG，全部 CC0 1.0（无需署名）——WoodFloor064 / PaintedPlaster017 / Wood051 / Metal007 / Metal042B / Paper003 / Fabric019，已内嵌，页面零外部请求。
+
+**仍是通用体的部分**：四个人物是体块人形，这一轮只换材质、没有重新建模。
+
+**工具**（开发用，页面运行不依赖）：`fetch_textures.py`（下载并压缩 CC0 材质 → `art_tex.json`）、`art_pass.py`（从原版 index.html 生成改写，可复跑；三维材质代码在 `art_r3_block.js`）、`gen_changes.py`、`static_check.py`、`verify.js`、`narrative_smoke.js`、`preview.js`；后四个需要本机 `playwright-core` 与 Chrome，路径按需改。
 
 ---
 

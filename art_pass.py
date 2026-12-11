@@ -193,158 +193,7 @@ function detectTemp(s){
 }
 '''
 
-JS_ART = r'''/* ==========================================================================
-   ART-PASS v20261212 —— 三维侧美术：材质包浆 / 玻璃反射 / 分档灯光同步
-   只改绘制与灯光，不碰模型几何、热点语义、行走与叙事。
-   ========================================================================== */
-var ART = {noise:null, glass:null, sig:''};
-var ART_C = {warm:0xe0b877, cold:0x8bb2d2, glass:0xb0cee8, night:0x07080a, goldD:0x8a7140, wall:0x1f3a2e, uv:0x592ad6};
-
-/* 包浆噪声：128px 程序化画布（零外部请求），作 bumpMap 给旧木 / 鎏金 / 石地 / 纸张 */
-function artNoise(){
-  if(ART.noise) return ART.noise;
-  var c = document.createElement('canvas'); c.width = c.height = 128;
-  var g = c.getContext('2d'), img = g.createImageData(128,128), d = img.data;
-  for(var i = 0; i < d.length; i += 4){ var v = 128 + (Math.random() * 2 - 1) * 46; d[i] = d[i+1] = d[i+2] = v; d[i+3] = 255; }
-  g.putImageData(img,0,0);
-  var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3,3);
-  ART.noise = t; return t;
-}
-
-/* 画心贴图坐标：建模时画心是个方盒，UV 是盒体展开图，正面只落到垫图的一个碎片上，
-   原版因此看不到《蒙娜丽莎》。这里只把 +Z 那一格的 UV 修成整幅图，垫图与材质原样（C2RMF 公有领域扫描件）。 */
-function artMonaUV(o){
-  var g = o.geometry, pos = g.attributes.position, nor = g.attributes.normal, uv = g.attributes.uv;
-  if(!pos || !nor || !uv) return;
-  g.computeBoundingBox();
-  var b = g.boundingBox, w = b.max.x - b.min.x, h = b.max.y - b.min.y;
-  for(var i = 0; i < pos.count; i++){
-    if(nor.getZ(i) > 0.9) uv.setXY(i, (pos.getX(i) - b.min.x) / w, (pos.getY(i) - b.min.y) / h);
-    else uv.setXY(i, 0.002, 0.002);
-  }
-  uv.needsUpdate = true;
-  /* 画心位置：建模时内框 mona_frame_in 是个实心木盒（z ±0.06），把画心（z ±0.015）整个包在里面，
-     原版露出来的一直是木盒正面。热点 mona 的坐标标在 z=-2.72 —— 作者本意画心就在那个面上，
-     这里把画心节点前移到该面（只动一个节点的位移，不动几何、热点与叙事）。 */
-  if(!o.userData.artMonaMoved){
-    o.position.z += 0.077;
-    o.userData.artMonaMoved = true;
-  }
-}
-
-/* 材质：只动身份明确的表面（展墙 / 鎏金 / 铜件 / 旧木 / 石地 / 纸 / 灯 / 屏 / 紫外管）。 */
-function artMaterials(o){
-  var m = o.material, n = (m && m.name) || '';
-  if(!m || !n) return;
-  if(n === 'mona_canvas'){ artMonaUV(o); return; }
-  if(!m.isMeshStandardMaterial) return;
-  var nz = artNoise(), touched = false;
-  if(n === 'wall_plaster'){ m.color.setHex(ART_C.wall); m.roughness = .94; touched = true; }                 /* 深绿展墙 */
-  else if(n === 'gold_trim'){ m.color.setHex(ART_C.goldD); m.metalness = .78; m.roughness = .52; m.bumpMap = nz; m.bumpScale = .0015; touched = true; }   /* 鎏金线脚：发乌 + 磨损 */
-  else if(n === 'brushed_metal'){ m.color.setHex(ART_C.goldD); m.metalness = .80; m.roughness = .46; m.bumpMap = nz; m.bumpScale = .002; touched = true; } /* 铜件 */
-  else if(n === 'dark_wood'){ m.roughness = .82; m.bumpMap = nz; m.bumpScale = .004; touched = true; }      /* 旧木 */
-  else if(n === 'stone_floor'){ m.roughness = .60; m.bumpMap = nz; m.bumpScale = .006; touched = true; }    /* 石地 */
-  else if(n === 'paper'){ m.roughness = .92; m.bumpMap = nz; m.bumpScale = .001; touched = true; }          /* 纸张纤维 */
-  else if(n === 'lamp_glow'){ m.emissive.setHex(ART_C.warm); touched = true; }                               /* 钨丝灯 */
-  else if(n === 'screen'){ m.emissive.setHex(ART_C.cold); m.emissiveIntensity = .42; touched = true; }       /* 老式监视器冷光 */
-  else if(n === 'uv_lamp'){ m.emissive.setHex(ART_C.uv); touched = true; }                                   /* 紫外灯管 */
-  if(touched) m.needsUpdate = true;
-}
-
-/* 玻璃母题：同一块玻璃既「反射人物」又「透出画心」。
-   ① 边棱高光：每块玻璃板的棱线（冷青色 LineSegments）
-   ② 内侧痕迹：贴在前面板画侧的一层——拇指印脊线 + 下沿旧痕
-   ③ 调查者自己的影子：随视点位置与距离变化的头肩剪影，站在画前就压在她脸上（不露正脸）
-   ④ 伊利亚的倒影：按镜面几何把他的人形镜像到玻璃后面，只在视线确实穿过玻璃板时出现 */
-function artGlass(R){
-  if(ART.glass || !R.model) return;
-  var G = {edge:[], self:null, ilya:null, gz:-1.81};
-  R.model.traverse(function(o){
-    if(!o.isMesh || !o.material || o.material.name !== 'glass') return;
-    var m = o.material;
-    m.opacity = .085; m.roughness = .04; m.metalness = .28; m.needsUpdate = true;      /* 板体减薄：玻璃感交给边棱 / 痕迹 / 倒影，画心必须透出来 */
-    var ln = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 20),
-      new THREE.LineBasicMaterial({color:ART_C.glass, transparent:true, opacity:.40}));
-    ln.renderOrder = 3; o.add(ln); G.edge.push(ln);
-  });
-  /* ② 内侧痕迹 */
-  var mc = document.createElement('canvas'); mc.width = 256; mc.height = 384;
-  var g = mc.getContext('2d');
-  g.clearRect(0,0,256,384);
-  var sm = g.createRadialGradient(150,104,4,150,104,62); sm.addColorStop(0,'rgba(255,255,255,.13)'); sm.addColorStop(1,'rgba(255,255,255,0)');
-  g.fillStyle = sm; g.fillRect(0,0,256,384);
-  g.strokeStyle = 'rgba(255,255,255,.34)'; g.lineWidth = 1.3;
-  for(var r = 4; r <= 40; r += 4.2){ g.beginPath(); g.ellipse(150,104,r * .78,r,0.18,0,Math.PI * 2); g.stroke(); }
-  g.strokeStyle = 'rgba(255,255,255,.13)'; g.lineWidth = 2.4; g.beginPath();
-  for(var x = 0; x <= 256; x += 8){ var y = 296 + Math.sin(x * .11) * 2.2; if(x === 0) g.moveTo(x,y); else g.lineTo(x,y); }
-  g.stroke();
-  g.strokeStyle = 'rgba(255,255,255,.09)'; g.lineWidth = 1.1;
-  g.beginPath(); g.moveTo(30,60); g.lineTo(96,210); g.stroke();
-  g.beginPath(); g.moveTo(214,40); g.lineTo(176,150); g.stroke();
-  var marks = new THREE.Mesh(new THREE.PlaneGeometry(.5,.75),
-    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(mc), color:ART_C.glass, transparent:true, opacity:.22, depthWrite:false, side:THREE.DoubleSide}));   /* 痕迹只做提示，画心必须透出来 */
-  marks.position.set(.08,1.66,G.gz - 0.006); marks.renderOrder = 2; R.scene.add(marks);
-  /* ③ 调查者的影子（头肩剪影，不露正脸） */
-  var sc = document.createElement('canvas'); sc.width = 128; sc.height = 192;
-  var s = sc.getContext('2d');
-  var hd = s.createRadialGradient(64,58,6,64,58,30); hd.addColorStop(0,'rgba(255,255,255,.92)'); hd.addColorStop(1,'rgba(255,255,255,0)');
-  s.fillStyle = hd; s.fillRect(0,0,128,140);
-  s.save(); s.translate(64,176); s.scale(1,.56);
-  var sh = s.createRadialGradient(0,0,10,0,0,64); sh.addColorStop(0,'rgba(255,255,255,.95)'); sh.addColorStop(1,'rgba(255,255,255,0)');
-  s.fillStyle = sh; s.fillRect(-70,-70,140,140); s.restore();
-  var self = new THREE.Mesh(new THREE.PlaneGeometry(1,1.5),
-    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc), color:ART_C.night, transparent:true, opacity:.34, depthWrite:false}));
-  self.renderOrder = 4; self.visible = false; R.scene.add(self);
-  /* ④ 伊利亚的倒影（镜面几何：z' = 2g − z，z 向取反） */
-  var src = R.scene.getObjectByName('figure_ilya');
-  if(src){
-    var cl = src.clone(true); cl.name = 'art_ilya_reflection';
-    cl.traverse(function(o){ if(o.isMesh){ o.material = new THREE.MeshBasicMaterial({color:ART_C.glass, transparent:true, opacity:.15, depthWrite:false, side:THREE.DoubleSide}); o.renderOrder = 5; } });
-    cl.visible = false; R.scene.add(cl); G.ilya = cl;
-  }
-  G.self = self; G.marks = marks; ART.glass = G;
-}
-
-function artUpdateGlass(R){
-  var G = ART.glass; if(!G || !R.on) return;
-  var p = R.camera.position, gz = G.gz, d = p.z - gz;
-  var facing = Math.cos(R.yaw) > 0.25;                       /* 面向画墙 */
-  var vis = facing && d > 0.25 && d < 6 && Math.abs(p.x) < 1.7;
-  G.self.visible = vis;
-  if(vis){
-    /* 镜像几何：影子落在玻璃面上的尺寸 = 身宽 × d/(2d)，恒为半身宽，不随距离放大 */
-    var w = 0.26;
-    G.self.position.set(Math.max(-.62,Math.min(.62,p.x)), p.y + 0.05 - 0.445 * w, gz + 0.004);
-    G.self.scale.set(w, w, 1);
-  }
-  var src = R.scene.getObjectByName('figure_ilya');
-  if(G.ilya && src){
-    G.ilya.position.set(src.position.x, src.position.y, 2 * gz - src.position.z);
-    G.ilya.scale.set(src.scale.x, src.scale.y, -src.scale.z);
-    G.ilya.rotation.y = -src.rotation.y;
-    var qz = 2 * gz - src.position.z, show = false;
-    if(facing && src.position.z > gz && (qz - p.z) < -0.001){
-      var t = (gz - p.z) / (qz - p.z), xh = p.x + t * (src.position.x - p.x);
-      show = t > 0 && t < 1 && Math.abs(xh) < 0.62;
-    }
-    G.ilya.visible = show && src.visible;
-  }
-}
-
-/* 色温阶梯变量变化 → 同步三维灯光（每 20 帧读一次，几乎无开销） */
-function artPollStage(){
-  var sig = '';
-  try{
-    var cs = getComputedStyle(document.documentElement);
-    sig = [cs.getPropertyValue('--st-warm'), cs.getPropertyValue('--st-cold'), cs.getPropertyValue('--st-lift'),
-           document.body.classList.contains('lightsout') ? 1 : 0,
-           document.getElementById('stage').classList.contains('blackout') ? 1 : 0].join('|');
-  }catch(e){}
-  if(sig !== ART.sig){ ART.sig = sig; applyStageLight(); }
-}
-
-'''
-
+JS_ART = open(os.path.join(HERE, 'art_r3_block.js'), encoding='utf-8').read()
 JS_BUILD = r'''function buildScene(){
   R.scene=new THREE.Scene();
   R.scene.background=new THREE.Color(0x07080a);
@@ -376,6 +225,7 @@ JS_LIGHT = r'''/* ---------- 阶段灯光联动（ART-PASS：按色温阶梯六�
 var _artWarm = new THREE.Color(0xe0b877), _artCold = new THREE.Color(0x8bb2d2);
 function applyStageLight(){
   if(!R.ready||!R.lights) return;
+  try{ artTierLite(); }catch(e){}                   /* ART-PASS：降级档位变化时卸掉 / 恢复法线与粗糙度贴图（随原有钩子触发） */
   var warm=0.88,cold=0.12,lift=0.10, dark=false;
   try{
     var cs=getComputedStyle(document.documentElement), f=function(k,d){ var v=parseFloat(cs.getPropertyValue(k)); return isNaN(v)?d:v; };
@@ -392,7 +242,7 @@ function applyStageLight(){
   });
   if(R.lights.rim) R.lights.rim.intensity=dark?0.30:(0.20+cold*0.50);
   if(R.lights.pic){ R.lights.pic.intensity=dark?0:(0.6+warm*1.3); R.lights.pic.color.copy(kc); }   /* 画灯随色温，熄灯归零 */
-  R.lights.amb.intensity=dark?0.06:(0.09+lift*0.9);       /* 暗部抬升量：只抬黑位，不铺面 */
+  R.lights.amb.intensity=dark?0.06:(0.11+lift*1.0);       /* 暗部抬升量：只抬黑位，不铺面 */
   R.lights.hemi.intensity=dark?0.04:0.12;
   R.scene.fog.density=dark?0.05:0.024;
   if(ART.glass){
@@ -539,9 +389,12 @@ def run():
     # ── 5. JS：三维灯光 / 材质 / 玻璃 ───────────────────────────────
     s = section(s, "function buildScene(){", "function buildHotspots(){", JS_BUILD, "r3engine › buildScene()", "光照逻辑：斜打主光 + 冷蓝轮廓光，不顶光平铺")
     s = section(s, "/* ---------- 阶段灯光联动 ---------- */", "/* ---------- 行走 / 碰撞 ---------- */", JS_LIGHT, "r3engine › applyStageLight()", "色温阶梯：三维灯光按六档同步")
+    s = rep(s, "      R.model.traverse(function(o){\n        if(o.isMesh && o.material){",
+            "      artTextures();                                   /* ART-PASS：载入内嵌 CC0 扫描材质 */\n      R.model.traverse(function(o){\n        if(o.isMesh && o.material){",
+            "r3engine › loadModel()", "材质：载入 7 组 CC0 扫描贴图（零外部请求）")
     s = rep(s, "          o.material.envMapIntensity = 0.5;\n",
-            "          o.material.envMapIntensity = 0.5;\n          try{ artMaterials(o); }catch(err){}      /* ART-PASS：材质包浆 */\n",
-            "r3engine › loadModel()", "材质包浆：鎏金线脚、铜件、旧木、纸张")
+            "          o.material.envMapIntensity = 0.5;\n          try{ artMaterials(o); }catch(err){}      /* ART-PASS：真实扫描材质 + 真实尺度贴图坐标 */\n",
+            "r3engine › loadModel()", "材质：反照率 / 法线 / 粗糙度三张贴图，盒式坐标按米铺")
     s = rep(s, "      cb(true);\n    }, function(err){ console.warn('GLB parse failed',err); cb(false); });",
             "      try{ artGlass(R); }catch(err){}\n      cb(true);\n    }, function(err){ console.warn('GLB parse failed',err); cb(false); });",
             "r3engine › loadModel()", "玻璃母题：边棱高光 / 内侧痕迹 / 人物倒影")
@@ -567,15 +420,22 @@ def run():
     s = rep(s, "  debugInfo:function(){return {monaMesh:R.debug.monaMesh||null,monaTextured:!!R.debug.monaTextured,monaErr:R.debug.monaErr||null,on:R.on,ready:R.ready};},",
             "  debugInfo:function(){return {monaMesh:R.debug.monaMesh||null,monaTextured:!!R.debug.monaTextured,monaErr:R.debug.monaErr||null,on:R.on,ready:R.ready};},\n"
             "  /* ART-PASS：只读验收探针 —— 玻璃层与分档灯光的当前状态 */\n"
-            "  art:function(){var mn=R.scene?R.scene.getObjectByName('mona_canvas'):null, mm=mn&&mn.material, uv=mn&&mn.geometry.attributes.uv, im=mm&&mm.map&&mm.map.image;\n"
-            "    return {glass:!!ART.glass,edges:ART.glass?ART.glass.edge.length:0,ilya:!!(ART.glass&&ART.glass.ilya),selfVisible:!!(ART.glass&&ART.glass.self.visible),\n"
-            "      mona:{mesh:!!mn,map:!!(mm&&mm.map),img:im?[im.width,im.height]:null,color:mm?mm.color.getHexString():null,uv0:uv?[uv.getX(0),uv.getY(0),uv.getX(4),uv.getY(4)]:null,uvCount:uv?uv.count:0}};},\n"
+            "  art:function(){return {glass:!!ART.glass,edges:ART.glass?ART.glass.edge.length:0,ilya:!!(ART.glass&&ART.glass.ilya),selfVisible:!!(ART.glass&&ART.glass.self.visible),texLoaded:ART.n,texTotal:(ART.raw?Object.keys(ART.raw).length*4:0),mats:ART.mats,lite:ART.lite};},\n"
             "  lights:function(){var o={};Object.keys(R.lights||{}).forEach(function(k){var l=R.lights[k];o[k]=[+l.intensity.toFixed(3),l.color.getHexString()];});return o;},",
             "r3engine › window.R3", "验收探针（只读）")
 
+    # ── 6b. 内嵌 CC0 扫描材质（零外部请求）+ 在素材来源清单里追加声明
+    tex = open(os.path.join(HERE, "art_tex.json"), encoding="utf-8").read().strip()
+    assert "<" not in tex
+    s = rep(s, "</body>\n</html>", '<script type="application/json" id="art-tex">' + tex + '</script>\n</body>\n</html>', "index.html › <script id=\"art-tex\">", "材质：7 组 CC0 扫描贴图内嵌（ambientCG，CC0 1.0）")
+    s = rep(s, "          <li>四名角色立绘 · AI 生成影像 · 虚构人物，不指涉真实个人</li>\n",
+            "          <li>四名角色立绘 · AI 生成影像 · 虚构人物，不指涉真实个人</li>\n"
+            "          <li>三维展厅材质 · 7 组扫描材质（ambientCG，CC0 1.0 公有领域贡献，无需署名）：WoodFloor064 / PaintedPlaster017 / Wood051 / Metal007 / Metal042B / Paper003 / Fabric019 · 已内嵌，页面不向外部请求</li>\n",
+            "素材来源与授权清单", "材质授权声明：新增 7 组 CC0 材质（原声明逐字保留）")
+
     # ── 7. 版本戳（让用户一眼判定新旧）────────────────────────────
-    s = rep(s, '<span class="ver">v20261210</span>', '<span class="ver">v20261212</span>', ".brand .ver", "版本戳")
-    s = rep(s, "v20261210 · 史实订正 · 六级降级", "v20261212 · 夜巡分镜美术对位 · 史实订正 · 六级降级", ".tt-ver", "版本戳")
+    s = rep(s, '<span class="ver">v20261210</span>', '<span class="ver">v20261212b</span>', ".brand .ver", "版本戳")
+    s = rep(s, "v20261210 · 史实订正 · 六级降级", "v20261212b · 夜巡分镜美术对位 · 扫描材质 · 史实订正 · 六级降级", ".tt-ver", "版本戳")
 
     open(SRC, "w", encoding="utf-8").write(s)
     json.dump(LOG, open(os.path.join(HERE, "changes_log.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

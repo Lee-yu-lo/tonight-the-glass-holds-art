@@ -2334,15 +2334,22 @@
   "file": "index.html",
   "where": "r3engine › applyStageLight()",
   "old": "/* ---------- 阶段灯光联动 ---------- */\nfunction applyStageLight(){\n  if(!R.ready||!R.lights) return;\n  var dim=0,hue=0;\n  try{\n    var cs=getComputedStyle(document.documentElement);\n    dim=parseFloat(cs.getPropertyValue('--stage-dim'))||0;\n    hue=parseFloat(cs.getPropertyValue('--stage-hue'))||0;\n  }catch(e){}\n  var dark=document.body.classList.contains('lightsout')||\n           document.getElementById('stage').classLi",
-  "new": "/* ---------- 阶段灯光联动（ART-PASS：按色温阶梯六档）---------- */\nvar _artWarm = new THREE.Color(0xe0b877), _artCold = new THREE.Color(0x8bb2d2);\nfunction applyStageLight(){\n  if(!R.ready||!R.lights) return;\n  var warm=0.88,cold=0.12,lift=0.10, dark=false;\n  try{\n    var cs=getComputedStyle(document.documentElement), f=function(k,d){ var v=parseFloat(cs.getPropertyValue(k)); return isNaN(v)?d:v; };\n    warm=f('--st-warm',.88); col",
+  "new": "/* ---------- 阶段灯光联动（ART-PASS：按色温阶梯六档）---------- */\nvar _artWarm = new THREE.Color(0xe0b877), _artCold = new THREE.Color(0x8bb2d2);\nfunction applyStageLight(){\n  if(!R.ready||!R.lights) return;\n  try{ artTierLite(); }catch(e){}                   /* ART-PASS：降级档位变化时卸掉 / 恢复法线与粗糙度贴图（随原有钩子触发） */\n  var warm=0.88,cold=0.12,lift=0.10, dark=false;\n  try{\n    var cs=getComputedStyle(document.documentElement), f=function(k,d){",
   "spec": "色温阶梯：三维灯光按六档同步"
  },
  {
   "file": "index.html",
   "where": "r3engine › loadModel()",
+  "old": "R.model.traverse(function(o){\n        if(o.isMesh && o.material){",
+  "new": "artTextures();                                   /* ART-PASS：载入内嵌 CC0 扫描材质 */\n      R.model.traverse(function(o){\n        if(o.isMesh && o.material){",
+  "spec": "材质：载入 7 组 CC0 扫描贴图（零外部请求）"
+ },
+ {
+  "file": "index.html",
+  "where": "r3engine › loadModel()",
   "old": "o.material.envMapIntensity = 0.5;",
-  "new": "o.material.envMapIntensity = 0.5;\n          try{ artMaterials(o); }catch(err){}      /* ART-PASS：材质包浆 */",
-  "spec": "材质包浆：鎏金线脚、铜件、旧木、纸张"
+  "new": "o.material.envMapIntensity = 0.5;\n          try{ artMaterials(o); }catch(err){}      /* ART-PASS：真实扫描材质 + 真实尺度贴图坐标 */",
+  "spec": "材质：反照率 / 法线 / 粗糙度三张贴图，盒式坐标按米铺"
  },
  {
   "file": "index.html",
@@ -2383,7 +2390,7 @@
   "file": "index.html",
   "where": "r3engine › 新增 ART 段",
   "old": "window.R3={",
-  "new": "/* ==========================================================================\n   ART-PASS v20261212 —— 三维侧美术：材质包浆 / 玻璃反射 / 分档灯光同步\n   只改绘制与灯光，不碰模型几何、热点语义、行走与叙事。\n   ========================================================================== */\nvar ART = {noise:null, glass:null, sig:''};\nvar ART_C = {wa",
+  "new": "/* ==========================================================================\n   ART-PASS v20261212b —— 三维侧美术：真实扫描材质 / 玻璃反射 / 分档灯光同步\n   只改绘制与灯光，不碰模型几何、热点语义、行走与叙事。\n   材质：7 组 CC0 扫描材质（ambientCG），反照率 / 法线(或凹凸) / 粗糙度三张贴图，\n         内嵌在 <script id=\"art-tex\"> 里，零外部请求；按真实尺度做盒式贴图坐标。\n   ======================",
   "spec": "材质包浆 / 玻璃母题 / 分档灯光"
  },
  {
@@ -2411,21 +2418,35 @@
   "file": "index.html",
   "where": "r3engine › window.R3",
   "old": "debugInfo:function(){return {monaMesh:R.debug.monaMesh||null,monaTextured:!!R.debug.monaTextured,monaErr:R.debug.monaErr||null,on:R.on,ready:R.ready};},",
-  "new": "debugInfo:function(){return {monaMesh:R.debug.monaMesh||null,monaTextured:!!R.debug.monaTextured,monaErr:R.debug.monaErr||null,on:R.on,ready:R.ready};},\n  /* ART-PASS：只读验收探针 —— 玻璃层与分档灯光的当前状态 */\n  art:function(){var mn=R.scene?R.scene.getObjectByName('mona_canvas'):null, mm=mn&&mn.material, uv=mn&&mn",
+  "new": "debugInfo:function(){return {monaMesh:R.debug.monaMesh||null,monaTextured:!!R.debug.monaTextured,monaErr:R.debug.monaErr||null,on:R.on,ready:R.ready};},\n  /* ART-PASS：只读验收探针 —— 玻璃层与分档灯光的当前状态 */\n  art:function(){return {glass:!!ART.glass,edges:ART.glass?ART.glass.edge.length:0,ilya:!!(ART.glass&&ART.",
   "spec": "验收探针（只读）"
+ },
+ {
+  "file": "index.html",
+  "where": "index.html › <script id=\"art-tex\">",
+  "old": "</body>\n</html>",
+  "new": "<script type=\"application/json\" id=\"art-tex\">{\"floor\": {\"id\": \"WoodFloor064\", \"use\": \"深色拼花木地板 —— 各房间地面\", \"url\": \"https://ambientcg.com/view?id=WoodFloor064\", \"license\": \"CC0 1.0\", \"map\": \"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0o",
+  "spec": "材质：7 组 CC0 扫描贴图内嵌（ambientCG，CC0 1.0）"
+ },
+ {
+  "file": "index.html",
+  "where": "素材来源与授权清单",
+  "old": "<li>四名角色立绘 · AI 生成影像 · 虚构人物，不指涉真实个人</li>",
+  "new": "<li>四名角色立绘 · AI 生成影像 · 虚构人物，不指涉真实个人</li>\n          <li>三维展厅材质 · 7 组扫描材质（ambientCG，CC0 1.0 公有领域贡献，无需署名）：WoodFloor064 / PaintedPlaster017 / Wood051 / Metal007 / Metal042B / Paper003 / Fabric019 · 已内嵌，页面不向外部请求</li>",
+  "spec": "材质授权声明：新增 7 组 CC0 材质（原声明逐字保留）"
  },
  {
   "file": "index.html",
   "where": ".brand .ver",
   "old": "<span class=\"ver\">v20261210</span>",
-  "new": "<span class=\"ver\">v20261212</span>",
+  "new": "<span class=\"ver\">v20261212b</span>",
   "spec": "版本戳"
  },
  {
   "file": "index.html",
   "where": ".tt-ver",
   "old": "v20261210 · 史实订正 · 六级降级",
-  "new": "v20261212 · 夜巡分镜美术对位 · 史实订正 · 六级降级",
+  "new": "v20261212b · 夜巡分镜美术对位 · 扫描材质 · 史实订正 · 六级降级",
   "spec": "版本戳"
  }
 ]

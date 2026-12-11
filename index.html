@@ -21,22 +21,47 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307080a'/%3E%3Crect x='9' y='6' width='14' height='20' fill='none' stroke='%23c9a25e' stroke-width='2'/%3E%3Cpath d='M9 20 L23 12' stroke='%23c9a25e' stroke-width='1.4' opacity='.7'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#07080a;
-  --bg2:#0d1014;
-  --panel:rgba(19,23,29,.72);
-  --panel2:rgba(26,31,38,.86);
-  --ink:#e7e2d7;
-  --ink2:#a6a094;
-  --dim:#6d695f;
-  --dim2:#4e4b44;
-  --gold:#c9a25e;
-  --gold2:#8a7140;
-  --warm:#e0b877;
-  --cold:#8bb2d2;
-  --silent:#8892a0;
-  --crack:#b4523f;
-  --line:rgba(201,162,94,.18);
-  --glass:rgba(176,206,232,.10);
+  /* ══ ART-PASS v20261212 · 色板 token（分镜集十色，全站唯一真值）═══════════════
+     用法：实色 var(--c-gold)；带透明度 rgba(var(--c-gold-rgb),.3)。
+     纸色阶 = 暖光同色相(40°)去饱和的文字色阶，只用于正文与弱化文字。 */
+  --c-night:#07080a; --c-night-rgb:7,8,10;
+  --c-gold:#c9a25e; --c-gold-rgb:201,162,94;
+  --c-gold-d:#8a7140; --c-gold-d-rgb:138,113,64;
+  --c-warm:#e0b877; --c-warm-rgb:224,184,119;
+  --c-cold:#8bb2d2; --c-cold-rgb:139,178,210;
+  --c-glass:#b0cee8; --c-glass-rgb:176,206,232;
+  --c-silent:#8892a0; --c-silent-rgb:136,146,160;
+  --c-crack:#b4523f; --c-crack-rgb:180,82,63;
+  --c-uv:#592ad6; --c-uv-rgb:89,42,214;
+  --c-wall:#1f3a2e; --c-wall-rgb:31,58,46;
+  --c-glass-veil:rgba(176,206,232,.10);            /* 玻璃青 */
+  --t-paper:#e7e2d7; --t-paper-rgb:231,226,215;
+  --t-ink:#a6a094; --t-ink-rgb:166,160,148;
+  --t-dim:#6d695f; --t-dim-rgb:109,105,95;
+  --t-dim2:#4e4b44; --t-dim2-rgb:78,75,68;
+  /* 色温阶梯状态变量（六档，由 pushStage 写入）*/
+  --st-warm:.88;   /* 主光 · 暖占比 */
+  --st-cold:.12;   /* 轮廓 · 冷蓝占比 */
+  --st-lift:.10;   /* 暗部抬升量 */
+  --st-lift-c:var(--c-warm);
+  --st-grain-px:96px;   /* 颗粒尺度：96 细 → 220 粗 */
+  /* 兼容别名：旧变量名全部指向 token */
+  --bg:var(--c-night);
+  --bg2:var(--c-night);
+  --panel:rgba(var(--c-night-rgb),.72);
+  --panel2:rgba(var(--c-night-rgb),.86);
+  --ink:var(--t-paper);
+  --ink2:var(--t-ink);
+  --dim:var(--t-dim);
+  --dim2:var(--t-dim2);
+  --gold:var(--c-gold);
+  --gold2:var(--c-gold-d);
+  --warm:var(--c-warm);
+  --cold:var(--c-cold);
+  --silent:var(--c-silent);
+  --crack:var(--c-crack);
+  --line:rgba(var(--c-gold-rgb),.18);
+  --glass:var(--c-glass-veil);
   --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;
   --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
 
@@ -80,11 +105,14 @@ html.plates-baked{
   --f-arrive: brightness(1.25) saturate(1.389) contrast(0.943) !important;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* ART-PASS：标题层级统一衬线（h1–h4 及卡名），界面文字保持无衬线小字，不抢画面 */
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:.04em;color:var(--t-paper)}
+h1 b,h2 b,h3 b,h4 b,em.gold{color:var(--c-gold)}
 html,body{margin:0;padding:0;height:100%;overscroll-behavior:none}
 body{
   background:
-    radial-gradient(900px 520px at 50% -8%, #171c24 0%, rgba(23,28,36,0) 62%),
-    radial-gradient(600px 400px at 88% 108%, #12161d 0%, rgba(18,22,29,0) 60%),
+    radial-gradient(900px 520px at 50% -8%, var(--c-night) 0%, rgba(var(--c-night-rgb),0) 62%),
+    radial-gradient(600px 400px at 88% 108%, var(--c-night) 0%, rgba(var(--c-night-rgb),0) 60%),
     var(--bg);
   color:var(--ink);
   font-family:var(--serif);
@@ -98,7 +126,7 @@ body{
 /* ============ 房间实景层（装置空间落实到屏幕） ============ */
 #stage{
   position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-  background:#050608;
+  background:var(--c-night);
   opacity:0;transition:opacity 1.1s ease;
   /* ── 3D 纵深：镜头。P 越小透视越夸张；390px 视窗下 900px ≈ 中焦，不畸变。
        子层 #depth 做 rotate，各孙层用 translateZ 分布深度。 ── */
@@ -111,7 +139,7 @@ body{
   position:absolute;inset:0;
   transform-style:preserve-3d;
   transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));
-  transition:transform 140ms linear;
+  transition:transform 240ms linear;   /* ART-PASS：环视更慢更稳 */
 }
 .st-img{
   position:absolute;inset:0;
@@ -147,18 +175,45 @@ body{
             scale(1.122);
 }
 #st-tint.warm{opacity:.5;
-  background:radial-gradient(75% 62% at 50% 46%,rgba(214,163,86,.42),rgba(160,110,44,.16) 52%,transparent 78%)}
+  background:radial-gradient(75% 62% at 50% 46%,rgba(var(--c-gold-rgb),.42),rgba(var(--c-gold-d-rgb),.16) 52%,transparent 78%)}
 #st-tint.cold{opacity:.52;
-  background:radial-gradient(75% 62% at 50% 46%,rgba(126,176,214,.40),rgba(70,110,150,.16) 52%,transparent 78%)}
+  background:radial-gradient(75% 62% at 50% 46%,rgba(var(--c-cold-rgb),.40),rgba(var(--c-silent-rgb),.16) 52%,transparent 78%)}
 #st-tint.silent{opacity:0}
+/* ══ ART-PASS v20261212 · 色温阶梯三件套（分镜集六档）═══════════════
+   全部 static，只被 opacity 驱动（遵守 V-1）。
+   #st-lift  暗部抬升：黑位抬到能看见墙面转折，不许压成纯黑
+   #st-key   主光：钨丝暖光，自上偏左，随阶梯退暖
+   #st-rim   冷蓝应急灯：只勾地脚线与两侧边棱，不做均匀补光、不做顶光平铺 */
+#st-lift{
+  position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:var(--st-lift-c,var(--c-warm));
+  opacity:var(--st-lift,.10);
+}
+#st-key{
+  position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(82% 70% at 42% 16%,rgba(var(--c-warm-rgb),.62) 0%,rgba(var(--c-warm-rgb),.22) 46%,transparent 78%);
+  opacity:var(--st-warm,.88);
+  transform:translate3d(calc(var(--px,0px) * .72), calc(var(--py,0px) * .72), -110px) scale(1.122);
+}
+#st-rim{
+  position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:
+    linear-gradient(0deg,rgba(var(--c-cold-rgb),.34) 0%,rgba(var(--c-cold-rgb),.12) 3.4%,transparent 8%),
+    linear-gradient(90deg,rgba(var(--c-cold-rgb),.18) 0%,transparent 10%),
+    linear-gradient(270deg,rgba(var(--c-cold-rgb),.13) 0%,transparent 9%);
+  opacity:var(--st-cold,.12);
+  transform:translate3d(calc(var(--px,0px) * .72), calc(var(--py,0px) * .72), -110px) scale(1.122);
+}
+#st-lift,#st-key,#st-rim{transition:opacity var(--stage-dur,1200ms) ease}
 /* 熄灯：房间几乎全黑 */
 #stage.dark .st-img{filter:var(--f-dark,none)}   /* 烘焙点 2/6 */
 /* 暗角 + 底部压黑，保证文字可读 */
 #st-vig{
   position:absolute;inset:0;
   background:
-    radial-gradient(120% 92% at 50% 42%,transparent 26%,rgba(5,6,8,.62) 72%,rgba(5,6,8,.93) 100%),
-    linear-gradient(180deg,rgba(5,6,8,.86) 0%,rgba(5,6,8,.30) 22%,rgba(5,6,8,.40) 52%,rgba(5,6,8,.90) 88%);
+    linear-gradient(90deg,rgba(var(--c-crack-rgb),.05) 0%,transparent 1.6%,transparent 98.4%,rgba(var(--c-cold-rgb),.05) 100%),
+    radial-gradient(120% 92% at 50% 42%,transparent 30%,rgba(var(--c-night-rgb),.50) 74%,rgba(var(--c-night-rgb),.84) 100%),
+    linear-gradient(180deg,rgba(var(--c-night-rgb),.86) 0%,rgba(var(--c-night-rgb),.30) 22%,rgba(var(--c-night-rgb),.40) 52%,rgba(var(--c-night-rgb),.90) 88%);
   /* ── 3D 纵深：镜头暗角，贴近镜头（Z=+50px）。
        【故意不补偿透视放大】—— 自然放大 1.059 倍，正好盖住 rotateY/rotateX 时
        画面边缘的内缩缝隙。若补偿回 1.0，旋转会在四边露出未压暗的亮边。 ── */
@@ -168,7 +223,7 @@ body{
 #st-code{
   position:absolute;left:16px;bottom:74px;
   font-family:var(--sans);font-size:9px;letter-spacing:.34em;
-  color:rgba(201,162,94,.34);text-transform:uppercase;
+  color:rgba(var(--c-gold-rgb),.34);text-transform:uppercase;
   transition:opacity .8s;opacity:0;
 }
 #stage.on #st-code{opacity:1}
@@ -184,7 +239,7 @@ body{
 .hs-layer{
   position:absolute;inset:0;transform-style:preserve-3d;
   transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));
-  transition:transform 140ms linear;      /* 与 #depth 同参数，两者同步转动 */
+  transition:transform 240ms linear;      /* ART-PASS：与 #depth 同参数，两者同步转动 */
 }
 .hs{
   position:absolute;pointer-events:auto;cursor:pointer;
@@ -194,49 +249,49 @@ body{
 }
 .hs::before{                       /* 外圈：缓慢呼吸的光晕 */
   content:"";position:absolute;inset:6px;border-radius:50%;
-  border:1px solid rgba(214,178,110,.52);
-  animation:hs-pulse 3.4s ease-in-out infinite;
+  border:1px solid rgba(var(--c-warm-rgb),.52);
+  animation:hs-pulse 5.8s ease-in-out infinite;
 }
 .hs::after{                        /* 内芯：实心微光点 */
   content:"";position:absolute;left:50%;top:50%;
   width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;
-  background:rgba(226,196,132,.92);
-  box-shadow:0 0 9px 2px rgba(214,178,110,.55), 0 0 22px 6px rgba(214,178,110,.22);
+  background:rgba(var(--c-warm-rgb),.92);
+  box-shadow:0 0 9px 2px rgba(var(--c-warm-rgb),.55), 0 0 22px 6px rgba(var(--c-warm-rgb),.22);
 }
 @keyframes hs-pulse{
-  0%,100%{transform:scale(.86);opacity:.42}
-  50%{transform:scale(1.12);opacity:.92}
+  0%,100%{transform:scale(.90);opacity:.50}
+  50%{transform:scale(1.08);opacity:.82}
 }
 /* 看过的物件：光晕转为暗金，不再脉冲 —— 玩家能看出「这间房还剩什么没查」 */
-.hs.seen::before{animation:none;opacity:.30;border-color:rgba(150,132,96,.5)}
-.hs.seen::after{background:rgba(150,132,96,.62);box-shadow:none}
+.hs.seen::before{animation:none;opacity:.30;border-color:rgba(var(--c-gold-d-rgb),.5)}
+.hs.seen::after{background:rgba(var(--c-gold-d-rgb),.62);box-shadow:none}
 /* 悬停/聚焦：放大并提亮（桌面 hover + 移动 :active） */
-.hs:hover::before,.hs:active::before{transform:scale(1.3);opacity:1;border-color:rgba(240,214,158,.95)}
-.hs:hover::after,.hs:active::after{box-shadow:0 0 14px 4px rgba(240,214,158,.75)}
+.hs:hover::before,.hs:active::before{transform:scale(1.3);opacity:1;border-color:rgba(var(--c-warm-rgb),.95)}
+.hs:hover::after,.hs:active::after{box-shadow:0 0 14px 4px rgba(var(--c-warm-rgb),.75)}
 @media (prefers-reduced-motion:reduce){ .hs::before{animation:none} }
 
 /* 热点检视卡 */
 #hs-tip{
   position:fixed;inset:0;z-index:72;display:flex;align-items:center;justify-content:center;
-  background:rgba(4,5,7,.62);backdrop-filter:blur(3px);
+  background:rgba(var(--c-night-rgb),.62);backdrop-filter:blur(3px);
   opacity:0;pointer-events:none;transition:opacity .28s ease;
 }
 #hs-tip.on{opacity:1;pointer-events:auto}
 .hs-in{
   width:min(84vw,340px);padding:22px 20px 16px;
-  background:linear-gradient(168deg,rgba(22,25,31,.97),rgba(12,14,18,.97));
-  border:1px solid rgba(214,178,110,.34);border-radius:3px;
-  box-shadow:0 18px 60px rgba(0,0,0,.7);
+  background:linear-gradient(168deg,rgba(var(--c-night-rgb),.97),rgba(var(--c-night-rgb),.97));
+  border:1px solid rgba(var(--c-warm-rgb),.34);border-radius:3px;
+  box-shadow:0 18px 60px rgba(var(--c-night-rgb),.7);
 }
-.hs-k{font-family:var(--sans);font-size:9px;letter-spacing:.32em;color:rgba(201,162,94,.72);text-transform:uppercase}
-.hs-n{font-family:var(--serif);font-size:19px;color:#e8dcc4;margin:9px 0 12px;letter-spacing:.06em}
-.hs-d{font-size:13.5px;line-height:1.95;color:rgba(214,206,190,.86);text-align:justify}
+.hs-k{font-family:var(--sans);font-size:9px;letter-spacing:.32em;color:rgba(var(--c-gold-rgb),.72);text-transform:uppercase}
+.hs-n{font-family:var(--serif);font-size:19px;color:var(--c-warm);margin:9px 0 12px;letter-spacing:.06em}
+.hs-d{font-size:13.5px;line-height:1.95;color:rgba(var(--t-paper-rgb),.86);text-align:justify}
 .hs-foot{
-  margin-top:16px;padding-top:11px;border-top:1px solid rgba(214,178,110,.18);
+  margin-top:16px;padding-top:11px;border-top:1px solid rgba(var(--c-warm-rgb),.18);
   font-family:var(--sans);font-size:9.5px;letter-spacing:.28em;
-  color:rgba(190,172,140,.62);text-align:center;
+  color:rgba(var(--c-warm-rgb),.62);text-align:center;
 }
-.hs-foot i{display:inline-block;width:16px;height:1px;background:rgba(214,178,110,.4);vertical-align:middle;margin:0 9px}
+.hs-foot i{display:inline-block;width:16px;height:1px;background:rgba(var(--c-warm-rgb),.4);vertical-align:middle;margin:0 9px}
 
 /* ============ 玻璃层（随厚度加深） ============ */
 #pane{
@@ -248,16 +303,20 @@ body{
   transition:opacity 1.2s ease;
   background:
     linear-gradient(118deg,
-      rgba(186,214,240,.055) 0%,
-      rgba(186,214,240,0) 14%,
-      rgba(255,255,255,.028) 33%,
-      rgba(186,214,240,0) 47%,
-      rgba(186,214,240,.05) 78%,
-      rgba(255,255,255,.02) 100%);
+      rgba(var(--c-glass-rgb),.055) 0%,
+      rgba(var(--c-glass-rgb),0) 14%,
+      rgba(var(--t-paper-rgb),.028) 33%,
+      rgba(var(--c-glass-rgb),0) 47%,
+      rgba(var(--c-glass-rgb),.05) 78%,
+      rgba(var(--t-paper-rgb),.02) 100%),
+    radial-gradient(46% 13% at 40% 31%,rgba(var(--c-glass-rgb),.07),rgba(var(--c-glass-rgb),0) 72%),
+    linear-gradient(173deg,transparent 61.6%,rgba(var(--c-glass-rgb),.055) 62%,transparent 62.6%),
+    linear-gradient(64deg,transparent 22%,rgba(var(--c-glass-rgb),.03) 22.4%,transparent 23.4%);
+    /* ART-PASS：多层反光 + 内侧痕迹分层（拇指印雾痕 / 下沿旧痕 / 斜向旧划痕） */
 }
 #pane::before{
   content:"";position:absolute;inset:-30%;
-  background:linear-gradient(72deg,transparent 40%,rgba(220,238,255,.07) 50%,transparent 60%);
+  background:linear-gradient(72deg,transparent 40%,rgba(var(--t-paper-rgb),.07) 50%,transparent 60%);
   animation:sheen 17s linear infinite;
 }
 @keyframes sheen{from{transform:translateX(-45%)}to{transform:translateX(45%)}}
@@ -266,13 +325,17 @@ body{
 #pane.thicken{transition:opacity var(--glass-ramp,8000ms) linear}
 #pane::after{
   content:"";position:absolute;inset:0;
-  box-shadow:inset 0 0 190px rgba(120,170,215,.09), inset 0 0 60px rgba(0,0,0,.35);
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--c-glass-rgb),.34),
+    inset 0 1px 0 rgba(var(--c-glass-rgb),.46),
+    inset 0 -1px 0 rgba(var(--c-glass-rgb),.16),
+    inset 0 0 190px rgba(var(--c-cold-rgb),.10), inset 0 0 60px rgba(var(--c-night-rgb),.35);
 }
 
 /* ============ HUD ============ */
 #hud{
   position:sticky;top:0;z-index:40;
-  background:rgba(7,8,10,.9);
+  background:rgba(var(--c-night-rgb),.9);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
@@ -284,7 +347,7 @@ body{
   font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;color:var(--gold);
   white-space:nowrap;
 }
-.brand small{color:var(--dim);letter-spacing:.08em;margin-left:7px;font-size:10px}.brand .ver{color:#c9a86a;letter-spacing:.08em;margin-left:7px;font-size:10px;opacity:.85}.src-table{margin-top:10px}.src-table summary{cursor:pointer;color:#c9a86a;letter-spacing:.06em;font-size:12px;padding:4px 0}.tt-ver{display:inline-block;margin-left:12px;letter-spacing:.08em;font-size:10px;color:#8a8577;vertical-align:2px;opacity:.85}
+.brand small{color:var(--dim);letter-spacing:.08em;margin-left:7px;font-size:10px}.brand .ver{color:var(--c-gold);letter-spacing:.08em;margin-left:7px;font-size:10px;opacity:.85}.src-table{margin-top:10px}.src-table summary{cursor:pointer;color:var(--c-gold);letter-spacing:.06em;font-size:12px;padding:4px 0}.tt-ver{display:inline-block;margin-left:12px;letter-spacing:.08em;font-size:10px;color:var(--t-ink);vertical-align:2px;opacity:.85}
 .hud-r{margin-left:auto;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
 
 /* 玻璃厚度计 */
@@ -294,14 +357,14 @@ body{
 .gm-panes{display:flex;gap:2.5px;align-items:flex-end}
 .gm-panes span{
   display:block;width:6px;height:15px;border-radius:1px;
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(186,214,240,.13);
+  background:rgba(var(--t-paper-rgb),.055);
+  border:1px solid rgba(var(--c-glass-rgb),.13);
   transition:all .8s cubic-bezier(.3,.8,.3,1);
 }
 .gm-panes span.on{
-  background:linear-gradient(180deg,rgba(196,224,248,.62),rgba(150,190,225,.34));
-  border-color:rgba(200,226,248,.5);
-  box-shadow:0 0 7px rgba(170,210,245,.28);
+  background:linear-gradient(180deg,rgba(var(--c-glass-rgb),.62),rgba(var(--c-cold-rgb),.34));
+  border-color:rgba(var(--c-glass-rgb),.5);
+  box-shadow:0 0 7px rgba(var(--c-glass-rgb),.28);
 }
 
 /* 信任光柱 */
@@ -310,17 +373,17 @@ body{
 .tl em{font-style:normal;font-family:var(--sans);font-size:9px;color:var(--dim);letter-spacing:.06em}
 .tl .col{
   width:13px;height:22px;border-radius:2px;position:relative;overflow:hidden;
-  background:rgba(255,255,255,.05);border:1px solid rgba(201,162,94,.16);
+  background:rgba(var(--t-paper-rgb),.05);border:1px solid rgba(var(--c-gold-rgb),.16);
 }
 .tl .col i{
   position:absolute;left:0;right:0;bottom:0;display:block;
-  background:linear-gradient(180deg,var(--gold),rgba(201,162,94,.28));
+  background:linear-gradient(180deg,var(--gold),rgba(var(--c-gold-rgb),.28));
   transition:height .8s cubic-bezier(.3,.8,.3,1),background .6s;
 }
-.tl.neg .col i{background:linear-gradient(180deg,var(--crack),rgba(180,82,63,.3))}
-.tl.neg .col{border-color:rgba(180,82,63,.5)}
+.tl.neg .col i{background:linear-gradient(180deg,var(--crack),rgba(var(--c-crack-rgb),.3))}
+.tl.neg .col{border-color:rgba(var(--c-crack-rgb),.5)}
 .tl.neg em{color:var(--crack)}
-.tl.zero .col i{background:linear-gradient(180deg,rgba(140,136,128,.5),rgba(140,136,128,.14))}
+.tl.zero .col i{background:linear-gradient(180deg,rgba(var(--t-ink-rgb),.5),rgba(var(--t-ink-rgb),.14))}
 .tl .crk{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .tl.neg .crk{opacity:.9}
 
@@ -347,9 +410,9 @@ body{
 .tt-main{
   font-size:clamp(30px,8.6vw,50px);line-height:1.34;letter-spacing:.05em;
   margin:0 0 8px;font-weight:400;
-  background:linear-gradient(180deg,#f4efe3 0%,#cfc5ae 62%,#9a8f74 100%);
+  background:linear-gradient(180deg,var(--t-paper) 0%,var(--c-warm) 52%,var(--c-gold-d) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:0 0 46px rgba(201,162,94,.14);
+  text-shadow:0 0 46px rgba(var(--c-gold-rgb),.14);
 }
 .tt-sub{
   font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--dim);
@@ -359,25 +422,25 @@ body{
   width:112px;height:142px;margin:0 auto 34px;position:relative;
 }
 .tt-frame .fr{
-  position:absolute;inset:0;border:1px solid rgba(201,162,94,.42);border-radius:2px;
-  box-shadow:0 0 34px rgba(201,162,94,.1), inset 0 0 34px rgba(201,162,94,.05);
+  position:absolute;inset:0;border:1px solid rgba(var(--c-gold-rgb),.42);border-radius:2px;
+  box-shadow:0 0 34px rgba(var(--c-gold-rgb),.1), inset 0 0 34px rgba(var(--c-gold-rgb),.05);
 }
 .tt-frame .fr::before{
   content:"";position:absolute;inset:9px;
   background:
-    radial-gradient(38px 46px at 50% 38%, rgba(201,162,94,.20), rgba(201,162,94,0) 70%),
-    radial-gradient(30px 34px at 50% 88%, rgba(201,162,94,.10), rgba(201,162,94,0) 72%);
+    radial-gradient(38px 46px at 50% 38%, rgba(var(--c-gold-rgb),.20), rgba(var(--c-gold-rgb),0) 70%),
+    radial-gradient(30px 34px at 50% 88%, rgba(var(--c-gold-rgb),.10), rgba(var(--c-gold-rgb),0) 72%);
 }
 .tt-frame .gp{
-  position:absolute;inset:-7px;border:1px solid rgba(186,214,240,.22);border-radius:3px;
-  background:linear-gradient(118deg,rgba(186,214,240,.075),rgba(186,214,240,0) 42%,rgba(186,214,240,.045));
+  position:absolute;inset:-7px;border:1px solid rgba(var(--c-glass-rgb),.22);border-radius:3px;
+  background:linear-gradient(118deg,rgba(var(--c-glass-rgb),.075),rgba(var(--c-glass-rgb),0) 42%,rgba(var(--c-glass-rgb),.045));
   animation:breathe 6.5s ease-in-out infinite;
 }
 @keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
 .tt-frame .alarm{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   font-family:var(--sans);font-size:9px;letter-spacing:.28em;color:var(--crack);
-  animation:blink 1.9s steps(1) infinite;text-shadow:0 0 12px rgba(180,82,63,.6);
+  animation:blink 1.9s steps(1) infinite;text-shadow:0 0 12px rgba(var(--c-crack-rgb),.6);
 }
 @keyframes blink{0%,58%{opacity:1}59%,100%{opacity:.12}}
 .tt-meta{
@@ -388,11 +451,11 @@ body{
 
 .btn-main{
   display:inline-block;font-family:var(--sans);font-size:14px;letter-spacing:.16em;
-  color:#14150f;background:linear-gradient(180deg,#dcbb74,var(--gold));
+  color:var(--c-night);background:linear-gradient(180deg,var(--c-warm),var(--gold));
   border:none;border-radius:9px;padding:14px 40px;cursor:pointer;
-  box-shadow:0 12px 34px rgba(201,162,94,.2);transition:.2s;
+  box-shadow:0 12px 34px rgba(var(--c-gold-rgb),.2);transition:.2s;
 }
-.btn-main:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(201,162,94,.3)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(var(--c-gold-rgb),.3)}
 .btn-ghost{
   display:inline-block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;
   color:var(--dim);background:transparent;border:1px solid var(--line);
@@ -401,7 +464,7 @@ body{
 .btn-ghost:hover{color:var(--gold);border-color:var(--gold2)}
 .tt-resume{
   font-family:var(--sans);font-size:11.5px;color:var(--dim);margin-top:22px;
-  border:1px dashed rgba(201,162,94,.22);border-radius:8px;padding:10px 16px;
+  border:1px dashed rgba(var(--c-gold-rgb),.22);border-radius:8px;padding:10px 16px;
   display:inline-block;cursor:pointer;transition:.2s;
 }
 .tt-resume:hover{color:var(--gold);border-color:var(--gold2)}
@@ -413,34 +476,34 @@ body{
 .rl-cards{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
 .rl-card{
   display:flex;gap:15px;align-items:center;
-  background:var(--panel);border:1px solid rgba(255,255,255,.05);
-  border-left:2px solid rgba(201,162,94,.3);border-radius:10px;padding:15px 17px;
+  background:var(--panel);border:1px solid rgba(var(--t-paper-rgb),.05);
+  border-left:2px solid rgba(var(--c-gold-rgb),.3);border-radius:10px;padding:15px 17px;
 }
 .rl-demo{flex:0 0 74px;height:64px;position:relative;border-radius:7px;
-  background:rgba(255,255,255,.022);border:1px solid rgba(255,255,255,.05);overflow:hidden}
+  background:rgba(var(--t-paper-rgb),.022);border:1px solid rgba(var(--t-paper-rgb),.05);overflow:hidden}
 .rl-txt{flex:1;min-width:0}
 .rl-txt h3{margin:0 0 4px;font-size:15px;font-weight:400;letter-spacing:.1em;color:var(--gold)}
 .rl-txt p{margin:0;font-family:var(--sans);font-size:12px;line-height:1.85;color:var(--ink2);letter-spacing:.02em}
 
 /* demo 1 · 走 */
-.d-walk .rm{position:absolute;width:19px;height:16px;border:1px solid rgba(201,162,94,.3);border-radius:2px}
+.d-walk .rm{position:absolute;width:19px;height:16px;border:1px solid rgba(var(--c-gold-rgb),.3);border-radius:2px}
 .d-walk .a{left:7px;top:24px}
-.d-walk .b{right:7px;top:24px;background:rgba(201,162,94,.11)}
+.d-walk .b{right:7px;top:24px;background:rgba(var(--c-gold-rgb),.11)}
 .d-walk .dot{
   position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);
-  top:29px;left:13px;box-shadow:0 0 9px rgba(201,162,94,.7);
+  top:29px;left:13px;box-shadow:0 0 9px rgba(var(--c-gold-rgb),.7);
   animation:dwalk 3.1s cubic-bezier(.5,0,.5,1) infinite;
 }
 @keyframes dwalk{0%,12%{left:13px;opacity:1}46%,54%{left:52px;opacity:1}88%,100%{left:13px;opacity:.25}}
-.d-walk .trk{position:absolute;top:31.5px;left:20px;right:20px;height:1px;background:repeating-linear-gradient(90deg,rgba(201,162,94,.35) 0 3px,transparent 3px 7px)}
+.d-walk .trk{position:absolute;top:31.5px;left:20px;right:20px;height:1px;background:repeating-linear-gradient(90deg,rgba(var(--c-gold-rgb),.35) 0 3px,transparent 3px 7px)}
 
 /* demo 2 · 看 */
 .d-look .sq{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:34px;height:34px;border:1px solid rgba(186,214,240,.28);border-radius:50%}
+  width:34px;height:34px;border:1px solid rgba(var(--c-glass-rgb),.28);border-radius:50%}
 .d-look .ring{
   position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;
   border-radius:50%;border:1.5px solid transparent;border-top-color:var(--cold);
-  border-right-color:rgba(139,178,210,.4);
+  border-right-color:rgba(var(--c-cold-rgb),.4);
   animation:spin 3.4s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -453,9 +516,9 @@ body{
   display:block;width:11px;height:26px;border-radius:2px;border:1px solid;
   animation:lamp 3.6s ease-in-out infinite;
 }
-.d-ask i:nth-child(1){border-color:rgba(224,184,119,.6);background:rgba(224,184,119,.28);animation-delay:0s}
-.d-ask i:nth-child(2){border-color:rgba(139,178,210,.6);background:rgba(139,178,210,.26);animation-delay:.45s}
-.d-ask i:nth-child(3){border-color:rgba(136,146,160,.5);background:transparent;animation-delay:.9s}
+.d-ask i:nth-child(1){border-color:rgba(var(--c-warm-rgb),.6);background:rgba(var(--c-warm-rgb),.28);animation-delay:0s}
+.d-ask i:nth-child(2){border-color:rgba(var(--c-cold-rgb),.6);background:rgba(var(--c-cold-rgb),.26);animation-delay:.45s}
+.d-ask i:nth-child(3){border-color:rgba(var(--t-ink-rgb),.5);background:transparent;animation-delay:.9s}
 @keyframes lamp{0%,100%{opacity:.28}50%{opacity:1}}
 
 .rl-note{
@@ -469,40 +532,40 @@ body{
 .bf-block h3{
   font-family:var(--sans);font-size:11px;letter-spacing:.22em;font-weight:600;
   color:var(--gold2);margin:0 0 10px;padding-bottom:7px;
-  border-bottom:1px solid rgba(201,162,94,.22);
+  border-bottom:1px solid rgba(var(--c-gold-rgb),.22);
 }
-.bf-block p{margin:0 0 .72em;font-size:14px;line-height:2;color:rgba(216,208,192,.9)}
+.bf-block p{margin:0 0 .72em;font-size:14px;line-height:2;color:rgba(var(--t-paper-rgb),.9)}
 .bf-block p:last-child{margin-bottom:0}
-.bf-block b{color:#e6d9bd;font-weight:600}
+.bf-block b{color:var(--c-warm);font-weight:600}
 .bf-ul{margin:8px 0 0;padding:0;list-style:none}
 .bf-ul li{
   position:relative;padding-left:15px;margin-bottom:.62em;
-  font-size:13.5px;line-height:1.95;color:rgba(210,202,186,.88);text-align:justify;
+  font-size:13.5px;line-height:1.95;color:rgba(var(--t-paper-rgb),.88);text-align:justify;
 }
 .bf-ul li::before{
   content:"";position:absolute;left:2px;top:.72em;
-  width:4px;height:1px;background:rgba(201,162,94,.62);
+  width:4px;height:1px;background:rgba(var(--c-gold-rgb),.62);
 }
-.bf-ul li b{color:#e6d9bd;font-weight:600}
+.bf-ul li b{color:var(--c-warm);font-weight:600}
 
 /* ============ 平面图 ============ */
 #planwrap{
   margin:14px 0 0;border:1px solid var(--line);border-radius:11px;
-  background:linear-gradient(180deg,rgba(17,21,27,.9),rgba(11,13,17,.9));
+  background:linear-gradient(180deg,rgba(var(--c-night-rgb),.9),rgba(var(--c-night-rgb),.9));
   padding:8px 8px 4px;position:relative;overflow:hidden;
 }
 #planwrap::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px);
+  background:repeating-linear-gradient(0deg,rgba(var(--t-paper-rgb),.012) 0 1px,transparent 1px 3px);
 }
 #plan{display:block;width:100%;height:auto}
-#plan .shell{fill:none;stroke:rgba(201,162,94,.2);stroke-width:1;stroke-dasharray:5 4}
-#plan .path{stroke:rgba(201,162,94,.15);stroke-width:1;stroke-dasharray:2 5}
-#plan .path.lit{stroke:rgba(201,162,94,.55);stroke-dasharray:2 5;animation:dash 2.4s linear infinite}
+#plan .shell{fill:none;stroke:rgba(var(--c-gold-rgb),.2);stroke-width:1;stroke-dasharray:5 4}
+#plan .path{stroke:rgba(var(--c-gold-rgb),.15);stroke-width:1;stroke-dasharray:2 5}
+#plan .path.lit{stroke:rgba(var(--c-gold-rgb),.55);stroke-dasharray:2 5;animation:dash 2.4s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-14}}
 #plan .room{cursor:default}
 #plan .room rect.rb{
-  fill:rgba(255,255,255,.026);stroke:rgba(255,255,255,.085);stroke-width:1;
+  fill:rgba(var(--t-paper-rgb),.026);stroke:rgba(var(--t-paper-rgb),.085);stroke-width:1;
   transition:fill .45s,stroke .45s;
 }
 #plan .room text.rn{
@@ -517,36 +580,36 @@ body{
    R9（有两个去不了的地方）与 R5 脉冲无处落脚。先恢复基线轮廓 ——
    看得见但读不出内容：有框、无名字、无图标。 */
 #plan .room.hid{opacity:.34;pointer-events:none;transition:opacity .8s}
-#plan .room.hid rect.rb{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1;stroke-dasharray:3 3}
+#plan .room.hid rect.rb{fill:none;stroke:rgba(var(--t-paper-rgb),.16);stroke-width:1;stroke-dasharray:3 3}
 #plan .room.hid text{opacity:0}                 /* 名字不露：只指引，不剧透 */
 #plan .room.vis{animation:vfx-plan-in .9s ease both}
 @keyframes vfx-plan-in{from{opacity:0}to{opacity:1}}
 /* R5 单次脉冲：只有亮度在动，无位移、无缩放、无色彩变化。900 ms 单次往返 */
 #plan .room.hidden-pulse rect.rb{animation:vfx-zone-pulse 900ms ease-in-out 1}
 @keyframes vfx-zone-pulse{
-  0%{stroke:rgba(255,255,255,.16)}
-  50%{stroke:rgba(255,255,255,.92)}
-  100%{stroke:rgba(255,255,255,.16)}
+  0%{stroke:rgba(var(--t-paper-rgb),.16)}
+  50%{stroke:rgba(var(--t-paper-rgb),.92)}
+  100%{stroke:rgba(var(--t-paper-rgb),.16)}
 }
-#plan .room.vis rect.rb{fill:rgba(255,255,255,.04);stroke:rgba(201,162,94,.2)}
+#plan .room.vis rect.rb{fill:rgba(var(--t-paper-rgb),.04);stroke:rgba(var(--c-gold-rgb),.2)}
 #plan .room.vis text.rn{fill:var(--ink2)}
-#plan .room.here rect.rb{fill:rgba(201,162,94,.10);stroke:var(--gold);stroke-width:1.3}
+#plan .room.here rect.rb{fill:rgba(var(--c-gold-rgb),.10);stroke:var(--gold);stroke-width:1.3}
 #plan .room.here text.rn{fill:var(--gold)}
 #plan .room.here text.rc{fill:var(--gold2)}
 #plan .room.tap{cursor:pointer}
-#plan .room.tap rect.rb{stroke:rgba(201,162,94,.42);stroke-dasharray:3 3}
-#plan .room.tap:hover rect.rb{fill:rgba(201,162,94,.16);stroke:var(--gold)}
+#plan .room.tap rect.rb{stroke:rgba(var(--c-gold-rgb),.42);stroke-dasharray:3 3}
+#plan .room.tap:hover rect.rb{fill:rgba(var(--c-gold-rgb),.16);stroke:var(--gold)}
 #plan .room.tap:hover text.rn{fill:var(--gold)}
-#plan .mona{stroke:rgba(201,162,94,.5);fill:rgba(201,162,94,.07);stroke-width:.9}
-#plan .mona-fill{fill:rgba(201,162,94,.12)}
-#plan .cam{fill:rgba(139,178,210,.45)}
-#plan .brush{fill:rgba(224,184,119,.4)}
-#plan .desk{fill:rgba(255,255,255,.14)}
+#plan .mona{stroke:rgba(var(--c-gold-rgb),.5);fill:rgba(var(--c-gold-rgb),.07);stroke-width:.9}
+#plan .mona-fill{fill:rgba(var(--c-gold-rgb),.12)}
+#plan .cam{fill:rgba(var(--c-cold-rgb),.45)}
+#plan .brush{fill:rgba(var(--c-warm-rgb),.4)}
+#plan .desk{fill:rgba(var(--t-paper-rgb),.14)}
 #me{transition:transform .62s cubic-bezier(.45,.05,.3,1)}
 /* 光点脉冲：动画 SVG 的 r 属性 = 每帧重绘。改成 transform:scale() 后落到 A 档（合成器）。
    圆心的 cx/cy 都是 0，所以 transform-origin:0 0 正好是圆自身的中心。 */
-#me .halo{fill:rgba(201,162,94,.16);transform-origin:0 0;animation:pulse 2.5s ease-in-out infinite}
-#me .dot{fill:var(--gold);stroke:rgba(255,255,255,.5);stroke-width:.7}
+#me .halo{fill:rgba(var(--c-gold-rgb),.16);transform-origin:0 0;animation:pulse 2.5s ease-in-out infinite}
+#me .dot{fill:var(--gold);stroke:rgba(var(--t-paper-rgb),.5);stroke-width:.7}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.556);opacity:.14}}
 #planlabel{
   position:absolute;left:14px;bottom:9px;
@@ -567,14 +630,14 @@ body{
 }
 /* VFX-09 拆卡片：这块「不是卡片的卡片」此前把 .90 的本底垫在照片前面，
    玩家看到的物理事实是「一张面板挡在照片前」。暗角 #st-vig 已经把底部压黑到
-   rgba(5,6,8,.93)，它本身就是 scrim —— 卡片的本底是多余的。
+   rgba(var(--c-night-rgb),.93)，它本身就是 scrim —— 卡片的本底是多余的。
    可读性靠文字自带的投影保证，不靠背后垫板。 */
 #scene{
   background:none;border:0;border-radius:0;box-shadow:none;
   padding:0 4px 4px;
   min-height:180px;
 }
-#scene .blk{text-shadow:0 1px 3px rgba(0,0,0,.78), 0 0 14px rgba(0,0,0,.42)}
+#scene .blk{text-shadow:0 1px 3px rgba(var(--c-night-rgb),.78), 0 0 14px rgba(var(--c-night-rgb),.42)}
 #scene .blk.note{border-left:2px solid var(--gold2);background:none}
 .blk{
   margin:0 0 .82em;opacity:0;transform:translateY(6px);
@@ -585,13 +648,13 @@ body{
 .blk.note{
   color:var(--ink2);font-size:15px;line-height:1.8;
   border-left:2px solid var(--gold2);padding:2px 0 2px 12px;margin:.85em 0;
-  background:linear-gradient(90deg,rgba(201,162,94,.055),rgba(201,162,94,0));
+  background:linear-gradient(90deg,rgba(var(--c-gold-rgb),.055),rgba(var(--c-gold-rgb),0));
 }
 .blk.note::before{content:"笔记";font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;color:var(--gold2);margin-right:9px}
-.blk.hit{color:#cbb68e}
+.blk.hit{color:var(--c-warm)}
 .blk.hit::before{content:"吻合";}
 .blk.miss::before{content:"矛盾";}
-.blk.miss{color:#ab9a8d}
+.blk.miss{color:var(--t-ink)}
 .blk.ev{
   font-size:15px;line-height:1.85;color:var(--ink2);
   padding-left:14px;margin:.1em 0;position:relative;
@@ -613,7 +676,7 @@ body{
 #waithud.on{display:flex;animation:fade .5s both}
 .wring{position:relative;width:26px;height:26px;flex:0 0 26px}
 .wring svg{transform:rotate(-90deg)}
-.wring .bg{fill:none;stroke:rgba(136,146,160,.2);stroke-width:2}
+.wring .bg{fill:none;stroke:rgba(var(--t-ink-rgb),.2);stroke-width:2}
 .wring .fg{fill:none;stroke:var(--silent);stroke-width:2;stroke-linecap:round;
   stroke-dasharray:69.1;stroke-dashoffset:69.1;transition:stroke-dashoffset .25s linear}
 .wskip{
@@ -628,11 +691,11 @@ body{
 #stage.blackout.adapt .st-img{filter:var(--f-adapt,none);transition:filter 3.3s ease-out} /* 烘焙点 4/6 */
 /* 熄灯：拆掉那张卡片 —— 文字浮在无边的黑里 */
 #scene.nolight{
-  background:rgba(0,0,0,.985);
+  background:rgba(var(--c-night-rgb),.945);   /* ART-PASS：熄灯也保留一线线脚，不压成纯黑 */
   border-color:transparent;border-radius:0;box-shadow:none;
 }
-#scene.nolight .blk{color:#5a5f66}
-#scene.nolight .blk.note{border-left-color:rgba(201,162,94,.10);background:none}
+#scene.nolight .blk{color:var(--t-dim)}
+#scene.nolight .blk.note{border-left-color:rgba(var(--c-gold-rgb),.10);background:none}
 #scene.nolight .blk.note::before,
 #scene.nolight .blk.hit::before,
 #scene.nolight .blk.miss::before{opacity:0}
@@ -646,13 +709,15 @@ body.lightsout #foot{opacity:0;transition:opacity .4s ease}
 #breath.on{display:flex}
 #breath .orb{
   width:28px;height:28px;border-radius:50%;
-  border:1px solid rgba(136,146,160,.34);
+  border:1px solid rgba(var(--t-ink-rgb),.34);
   animation:breathe 4.5s ease-in-out infinite;
 }
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.06);opacity:.85}}
 /* 门框暗带：走过一道门 */
 #doorbar{
-  position:fixed;top:0;bottom:0;width:18%;background:#000;opacity:0;
+  position:fixed;top:0;bottom:0;width:22%;opacity:0;
+  /* ART-PASS：门框暗带改成「暗带 + 一道鎏金光带」——房间之间用门洞与光带切转 */
+  background:linear-gradient(90deg,rgba(var(--c-night-rgb),0) 0%,rgba(var(--c-night-rgb),.55) 34%,rgba(var(--c-night-rgb),.94) 78%,rgba(var(--c-gold-rgb),.22) 95%,rgba(var(--c-gold-rgb),0) 100%);
   pointer-events:none;z-index:57;transform:translateX(-130%);
 }
 #doorbar.run{animation:doorsweep .6s linear}
@@ -700,7 +765,7 @@ body.lightsout #foot{opacity:0;transition:opacity .4s ease}
   transition:opacity var(--stage-dur,1200ms) ease;
 }
 #st-dim{
-  position:absolute;inset:0;pointer-events:none;background:#030407;
+  position:absolute;inset:0;pointer-events:none;background:var(--c-night);
   opacity:var(--stage-dim,0);
   /* 纵深层 3：房间介质，比光更近。Z=-70px → 透视缩放 0.928，补偿 scale 1.078 */
   transform:translate3d(calc(var(--px,0px) * 1.15), calc(var(--py,0px) * 1.15), -70px)
@@ -709,7 +774,7 @@ body.lightsout #foot{opacity:0;transition:opacity .4s ease}
 #st-fx{
   position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(120% 92% at 50% 40%,
-    rgba(92,106,126,.34) 0%, rgba(70,84,102,.18) 52%, rgba(38,46,58,.06) 100%);
+    rgba(var(--c-silent-rgb),.34) 0%, rgba(var(--c-wall-rgb),.18) 52%, rgba(var(--t-dim2-rgb),.06) 100%);
   opacity:var(--stage-hue,0);
   /* 纵深层 4：蒙纱 / 眩光 / 颗粒。Z=-30px → 透视缩放 0.968，补偿 scale 1.033 */
   transform:translate3d(calc(var(--px,0px) * 1.35), calc(var(--py,0px) * 1.35), -30px)
@@ -718,27 +783,27 @@ body.lightsout #foot{opacity:0;transition:opacity .4s ease}
 #st-fx::before{                        /* ① 蒙纱 / 眩光：替代「对比下降 + 边缘发虚」 */
   content:"";position:absolute;inset:0;
   background:radial-gradient(78% 58% at 50% 38%,
-    rgba(206,216,230,.22) 0%, rgba(180,196,214,.11) 46%, transparent 76%);
+    rgba(var(--t-paper-rgb),.22) 0%, rgba(var(--t-paper-rgb),.11) 46%, transparent 76%);
   opacity:var(--stage-bloom,0);
 }
 #st-fx::after{                         /* ③ 材质颗粒：SVG feTurbulence，不是位图 */
   content:"";position:absolute;inset:0;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-  background-size:120px 120px;background-repeat:repeat;
+  background-size:var(--st-grain-px,120px) var(--st-grain-px,120px);background-repeat:repeat;
   opacity:var(--stage-grain,0);
 }
 #st-dust{                              /* ② 空气：8 点浮尘，默认 display:none，硬件门控开启 */
   position:absolute;left:0;right:0;top:4%;height:54%;
   pointer-events:none;display:none;
   background-image:
-    radial-gradient(circle at 18% 22%, rgba(226,232,240,.85) 0 1.2px, transparent 1.6px),
-    radial-gradient(circle at 47% 12%, rgba(226,232,240,.62) 0 1px,   transparent 1.5px),
-    radial-gradient(circle at 63% 61%, rgba(226,232,240,.70) 0 1.1px, transparent 1.6px),
-    radial-gradient(circle at 31% 74%, rgba(226,232,240,.55) 0 1px,   transparent 1.5px),
-    radial-gradient(circle at 82% 38%, rgba(226,232,240,.66) 0 1.2px, transparent 1.7px),
-    radial-gradient(circle at 71% 88%, rgba(226,232,240,.50) 0 1px,   transparent 1.4px),
-    radial-gradient(circle at  8% 55%, rgba(226,232,240,.44) 0 1px,   transparent 1.4px),
-    radial-gradient(circle at 55% 44%, rgba(226,232,240,.40) 0 .9px,  transparent 1.3px);
+    radial-gradient(circle at 18% 22%, rgba(var(--t-paper-rgb),.85) 0 1.2px, transparent 1.6px),
+    radial-gradient(circle at 47% 12%, rgba(var(--t-paper-rgb),.62) 0 1px,   transparent 1.5px),
+    radial-gradient(circle at 63% 61%, rgba(var(--t-paper-rgb),.70) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 31% 74%, rgba(var(--t-paper-rgb),.55) 0 1px,   transparent 1.5px),
+    radial-gradient(circle at 82% 38%, rgba(var(--t-paper-rgb),.66) 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 71% 88%, rgba(var(--t-paper-rgb),.50) 0 1px,   transparent 1.4px),
+    radial-gradient(circle at  8% 55%, rgba(var(--t-paper-rgb),.44) 0 1px,   transparent 1.4px),
+    radial-gradient(circle at 55% 44%, rgba(var(--t-paper-rgb),.40) 0 .9px,  transparent 1.3px);
   animation:vfx-dust 42s ease-in-out infinite;
   will-change:transform;               /* 全方案唯一允许的常驻 will-change，且受门控 */
   /* 纵深层 5（最前景）：浮尘离镜头最近，位移最大 —— 这是纵深最强的一层。
@@ -762,7 +827,7 @@ html.fxdust #st-dust{display:block;opacity:var(--stage-dust,0)}
   content:"";position:absolute;right:-14px;top:.45em;
   width:13px;height:22px;pointer-events:none;opacity:0;
   background-repeat:no-repeat;background-size:13px 22px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 22' preserveAspectRatio='none'%3E%3Cpath d='M3 2 L7 9 L4 13 L8 20' fill='none' stroke='rgba(210,110,86,.9)' stroke-width='1'/%3E%3Cpath d='M9 5 L6 11 L10 15' fill='none' stroke='rgba(210,110,86,.6)' stroke-width='.8'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 22' preserveAspectRatio='none'%3E%3Cpath d='M3 2 L7 9 L4 13 L8 20' fill='none' stroke='#b4523f' stroke-width='1'/%3E%3Cpath d='M9 5 L6 11 L10 15' fill='none' stroke='#b4523f' stroke-width='.8'/%3E%3C/svg%3E");
   animation:vfx-crk-in .9s steps(1) forwards;
 }
 @keyframes vfx-crk-in{0%{opacity:0}22%{opacity:.9}44%{opacity:.35}66%{opacity:.9}100%{opacity:.55}}
@@ -789,21 +854,21 @@ html.fxdust #st-dust{display:block;opacity:var(--stage-dust,0)}
   position:absolute;left:var(--mk-x,50%);top:var(--mk-y,50%);
   width:9px;height:9px;margin:-4px 0 0 -4px;pointer-events:none;opacity:.14;
   background:
-    linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)) center/1px 9px no-repeat,
-    linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)) center/9px 1px no-repeat;
+    linear-gradient(rgba(var(--t-paper-rgb),.9),rgba(var(--t-paper-rgb),.9)) center/1px 9px no-repeat,
+    linear-gradient(rgba(var(--t-paper-rgb),.9),rgba(var(--t-paper-rgb),.9)) center/9px 1px no-repeat;
 }
 
 /* ── VFX-05 揭示卡的实体质感（§3.5）── */
 .rc-card{
   border-radius:2px;                         /* 纸是方的：9px → 2px */
-  border:1px solid rgba(201,162,94,.24);
+  border:1px solid rgba(var(--c-gold-rgb),.24);
   position:relative;
   box-shadow:                                /* 纸厚：三层 1px 的边＋影叠出约 3px 的板感 */
-    0 1px 0 rgba(255,255,255,.07),
-    0 2px 0 rgba(6,8,11,.85),
-    0 3px 0 rgba(255,255,255,.04),
-    0 4px 10px rgba(0,0,0,.55),
-    0 30px 90px rgba(0,0,0,.72);
+    0 1px 0 rgba(var(--t-paper-rgb),.07),
+    0 2px 0 rgba(var(--c-night-rgb),.85),
+    0 3px 0 rgba(var(--t-paper-rgb),.04),
+    0 4px 10px rgba(var(--c-night-rgb),.55),
+    0 30px 90px rgba(var(--c-night-rgb),.72);
   transform:rotate(var(--rc-tilt,-1.8deg));  /* 约 2° 的手放歪 */
   animation:vfx-rc-up .55s cubic-bezier(.2,.8,.3,1) both;
 }
@@ -818,7 +883,7 @@ html.fxdust #st-dust{display:block;opacity:var(--stage-dust,0)}
 }
 .rc-dot{                                     /* 已看圆点：空心=未拿到，实心金=拿到了 */
   position:absolute;top:10px;right:10px;width:7px;height:7px;border-radius:50%;
-  border:1px solid rgba(201,162,94,.55);background:transparent;z-index:1;
+  border:1px solid rgba(var(--c-gold-rgb),.55);background:transparent;z-index:1;
   transition:background .45s ease,border-color .45s ease;
 }
 .rc-card.seen .rc-dot{background:var(--gold);border-color:var(--gold)}
@@ -826,7 +891,7 @@ html.fxdust #st-dust{display:block;opacity:var(--stage-dust,0)}
 
 /* ── VFX-06 行走三拍（§3.6）──
    ① 走近挂在 #stage 而不是 .st-img：.kb 的 animation 优先级高于 transition，
-      写在 .st-img 上会被动画吃掉。#stage 已有 overflow:hidden + background:#050608，
+      写在 .st-img 上会被动画吃掉。#stage 已有 overflow:hidden + background:var(--c-night)，
       4.5% 过扫不会露边。 */
 #stage{transform-origin:50% 46%;transition:opacity 1.1s ease,transform 600ms cubic-bezier(.2,.7,.3,1)}
 /* 推近 420ms；摘掉 .stepping 后由上面这条 600ms 缓回（过渡时长取决于「过渡到的那个状态」） */
@@ -849,22 +914,22 @@ html.walking #st-dust,html.walking #st-vig,html.walking .vfx-cctv *{animation-pl
 .vfx-cctv .live{
   position:absolute;inset:0;
   background:
-    linear-gradient(180deg,rgba(126,176,214,.20),rgba(70,110,150,.10)) no-repeat 0 0/32% 48%,
-    linear-gradient(180deg,rgba(126,176,214,.20),rgba(70,110,150,.10)) no-repeat 34% 0/32% 48%,
-    linear-gradient(180deg,rgba(126,176,214,.20),rgba(70,110,150,.10)) no-repeat 68% 0/32% 48%,
-    linear-gradient(180deg,rgba(126,176,214,.20),rgba(70,110,150,.10)) no-repeat 0 52%/32% 48%,
-    linear-gradient(180deg,rgba(126,176,214,.20),rgba(70,110,150,.10)) no-repeat 34% 52%/32% 48%;
+    linear-gradient(180deg,rgba(var(--c-cold-rgb),.20),rgba(var(--c-silent-rgb),.10)) no-repeat 0 0/32% 48%,
+    linear-gradient(180deg,rgba(var(--c-cold-rgb),.20),rgba(var(--c-silent-rgb),.10)) no-repeat 34% 0/32% 48%,
+    linear-gradient(180deg,rgba(var(--c-cold-rgb),.20),rgba(var(--c-silent-rgb),.10)) no-repeat 68% 0/32% 48%,
+    linear-gradient(180deg,rgba(var(--c-cold-rgb),.20),rgba(var(--c-silent-rgb),.10)) no-repeat 0 52%/32% 48%,
+    linear-gradient(180deg,rgba(var(--c-cold-rgb),.20),rgba(var(--c-silent-rgb),.10)) no-repeat 34% 52%/32% 48%;
   animation:vfx-ticker 3.2s steps(8) infinite;
 }
 /* 坏屏拍板第 4 块（设计案 §3.2 为最新权威；三份文档口径打架，见仲裁 §五 ⑥） */
 .vfx-cctv .dead{
   position:absolute;left:68%;top:52%;width:32%;height:48%;
   background:repeating-linear-gradient(0deg,
-    rgba(226,232,240,.14) 0 1px, transparent 1px 2px);
+    rgba(var(--t-paper-rgb),.14) 0 1px, transparent 1px 2px);
   animation:vfx-snow .42s steps(1) infinite;
 }
 .vfx-cctv .scan{position:absolute;left:0;right:0;height:3px;
-  background:linear-gradient(180deg,transparent,rgba(226,232,240,.16),transparent);
+  background:linear-gradient(180deg,transparent,rgba(var(--t-paper-rgb),.16),transparent);
   animation:vfx-scan 2.4s linear infinite}
 @keyframes vfx-ticker{0%{opacity:.86}12%{opacity:1}25%{opacity:.92}40%{opacity:1}
                       55%{opacity:.88}70%{opacity:1}85%{opacity:.94}100%{opacity:.86}}
@@ -877,21 +942,21 @@ html.walking #st-dust,html.walking #st-vig,html.walking .vfx-cctv *{animation-pl
 #stage.atcenter .vfx-floor{opacity:1}
 .vfx-lamp{position:absolute;left:0;right:0;top:22%;height:26%;
   background:radial-gradient(52% 46% at var(--lp-x) 12%,
-    rgba(226,234,244,.20) 0%, rgba(200,214,232,.09) 46%, transparent 74%)}
+    rgba(var(--t-paper-rgb),.20) 0%, rgba(var(--t-paper-rgb),.09) 46%, transparent 74%)}
 .vfx-sh{
   position:absolute;left:var(--sh-l,50%);top:var(--lp-y);
   width:9%;height:38%;margin-left:-4.5%;
   transform-origin:50% 0%;                                  /* 从头顶光源发芽 */
   transform:rotate(var(--sh-rot,0deg)) scaleY(var(--sh-len,.3));
   opacity:calc(.30 + .45 * var(--sh-len,.3));
-  background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,0));
+  background:linear-gradient(180deg,rgba(var(--c-night-rgb),.62),rgba(var(--c-night-rgb),0));
   clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);
   transition:transform .8s cubic-bezier(.3,.8,.3,1),opacity .6s ease;
 }
 /* 信任为负：同一条 path、同一个色 —— 全场唯一允许的红色 */
 .vfx-sh.neg::after{
   content:"";position:absolute;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 22' preserveAspectRatio='none'%3E%3Cpath d='M3 2 L7 9 L4 13 L8 20' fill='none' stroke='rgba(210,110,86,.9)' stroke-width='1'/%3E%3Cpath d='M9 5 L6 11 L10 15' fill='none' stroke='rgba(210,110,86,.6)' stroke-width='.8'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 22' preserveAspectRatio='none'%3E%3Cpath d='M3 2 L7 9 L4 13 L8 20' fill='none' stroke='#b4523f' stroke-width='1'/%3E%3Cpath d='M9 5 L6 11 L10 15' fill='none' stroke='#b4523f' stroke-width='.8'/%3E%3C/svg%3E");
   background-size:100% 100%;opacity:.9;
   animation:vfx-crk-blink .28s steps(1) 2;   /* 两次闪烁，像坏掉的灯管 */
 }
@@ -902,8 +967,8 @@ html.walking #st-dust,html.walking #st-vig,html.walking .vfx-cctv *{animation-pl
   position:absolute;left:50%;height:5%;pointer-events:none;opacity:0;
   transition:opacity .5s ease;
   background:
-    radial-gradient(4.5px 2.6px at 22% 50%, rgba(226,232,240,.30) 0 60%, transparent 62%),
-    radial-gradient(4.5px 2.6px at 72% 50%, rgba(226,232,240,.30) 0 60%, transparent 62%);
+    radial-gradient(4.5px 2.6px at 22% 50%, rgba(var(--t-paper-rgb),.30) 0 60%, transparent 62%),
+    radial-gradient(4.5px 2.6px at 72% 50%, rgba(var(--t-paper-rgb),.30) 0 60%, transparent 62%);
 }
 .vfx-foot.f1{top:62%;width:34%;margin-left:-17%}
 .vfx-foot.f2{top:74%;width:38%;margin-left:-19%}
@@ -928,9 +993,14 @@ html.lowfx #stage.idle #st-vig{animation:none}       /* 砍暗角呼吸 */
 html.lowfx .vfx-cctv{display:none}                   /* 雪花屏是降级阶梯里第一个被关的 */
 html.lowfx .panel, html.lowfx #rc{
   -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
-  background:rgba(19,23,29,.90);
+  background:rgba(var(--c-night-rgb),.90);
 }
 html.lowfx #st-tint{mix-blend-mode:normal;opacity:.34}
+/* ART-PASS：L3 简合成 —— 新增三层同样摘掉混合模式并压低不透明度；L5 静态化摘掉纵深 */
+html.lowfx #st-key{mix-blend-mode:normal;opacity:calc(var(--st-warm,.88) * .26)}
+html.lowfx #st-rim{mix-blend-mode:normal;opacity:calc(var(--st-cold,.12) * .6)}
+html.lowfx #st-lift{mix-blend-mode:normal;opacity:calc(var(--st-lift,.10) * .22)}
+html.fx-l5 #st-key,html.fx-l5 #st-rim{transform:none!important}
 html.lowfx2 #stage:not(.blackout):not(.arriving):not(.defocus) .st-img{
   filter:brightness(.46) !important;
 }
@@ -940,8 +1010,8 @@ html.lowfx2 #stage.blackout.adapt .st-img{filter:brightness(.24) !important;tran
 html.lowfx2 #stage.arriving .st-img{filter:brightness(.55) !important;transition:filter 1.2s ease-out}
 /* .lowfx2 下失焦斑退回纯 opacity 版：看不出「失焦」，但记号一定留下，R14 信息不丢 */
 html.lowfx2 .vfx-blur > i{filter:none !important}
-html.lowfx2 .rc-card{box-shadow:0 1px 0 rgba(255,255,255,.07),0 2px 0 rgba(6,8,11,.85),
-  0 3px 0 rgba(255,255,255,.04),0 4px 10px rgba(0,0,0,.55)}
+html.lowfx2 .rc-card{box-shadow:0 1px 0 rgba(var(--t-paper-rgb),.07),0 2px 0 rgba(var(--c-night-rgb),.85),
+  0 3px 0 rgba(var(--t-paper-rgb),.04),0 4px 10px rgba(var(--c-night-rgb),.55)}
 
 /* ── 六级性能降级阶梯（装置说明承诺的「六级」逐档落地）──────────────
    L0 全效 → L1 关浮尘 → L2 再关颗粒 → L3 挂 lowfx（呼吸/毛玻璃/雪花）
@@ -955,7 +1025,7 @@ html.fx-l5 #depth,html.fx-l5 .hs-layer{transform:none!important;transition:none!
 html.fx-l5 #st-tint,html.fx-l5 #st-dim,html.fx-l5 #st-fx{transform:none!important}
 html.fx-l5 .panel,html.fx-l5 #rc{
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-  background:rgba(19,23,29,.92)}
+  background:rgba(var(--c-night-rgb),.92)}
 html.fx-l5 *{transition-duration:.08s!important}
 
 /* ============ 动作 ============ */
@@ -964,7 +1034,7 @@ html.fx-l5 *{transition-duration:.08s!important}
   display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
   font-family:var(--serif);font-size:16px;line-height:1.62;color:var(--ink);
   background:linear-gradient(180deg,var(--panel2),var(--panel));
-  border:1px solid rgba(255,255,255,.055);border-left:2px solid rgba(255,255,255,.16);
+  border:1px solid rgba(var(--t-paper-rgb),.055);border-left:2px solid rgba(var(--t-paper-rgb),.16);
   border-radius:9px;padding:12px 15px;cursor:pointer;
   transition:border-color .2s,transform .12s,background .2s,color .2s;
   animation:rise .45s both cubic-bezier(.2,.7,.3,1);
@@ -974,31 +1044,31 @@ html.fx-l5 *{transition-duration:.08s!important}
 .act .tag{
   flex:0 0 22px;height:22px;border-radius:5px;margin-top:2px;
   font-family:var(--sans);font-size:10px;line-height:21px;text-align:center;letter-spacing:.04em;
-  color:var(--dim);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
+  color:var(--dim);background:rgba(var(--t-paper-rgb),.045);border:1px solid rgba(var(--t-paper-rgb),.08);
   transition:.2s;
 }
 .act .t{flex:1}
 .act .mv{margin-left:6px;font-family:var(--sans);font-size:9.5px;color:var(--dim2);letter-spacing:.1em;white-space:nowrap}
-.act:hover{color:#fff;background:linear-gradient(180deg,#1e232c,#161a21)}
+.act:hover{color:var(--t-paper);background:linear-gradient(180deg,var(--c-night),var(--c-night))}
 /* 暖 */
-.act.m-warm{border-left-color:rgba(224,184,119,.5)}
-.act.m-warm .tag{color:var(--warm);background:rgba(224,184,119,.10);border-color:rgba(224,184,119,.24)}
-.act.m-warm:hover{border-left-color:var(--warm);box-shadow:0 0 0 1px rgba(224,184,119,.09),0 8px 26px rgba(224,184,119,.08)}
+.act.m-warm{border-left-color:rgba(var(--c-warm-rgb),.5)}
+.act.m-warm .tag{color:var(--warm);background:rgba(var(--c-warm-rgb),.10);border-color:rgba(var(--c-warm-rgb),.24)}
+.act.m-warm:hover{border-left-color:var(--warm);box-shadow:0 0 0 1px rgba(var(--c-warm-rgb),.09),0 8px 26px rgba(var(--c-warm-rgb),.08)}
 /* 冷 */
-.act.m-cold{border-left-color:rgba(139,178,210,.45)}
-.act.m-cold .tag{color:var(--cold);background:rgba(139,178,210,.10);border-color:rgba(139,178,210,.24)}
-.act.m-cold:hover{border-left-color:var(--cold);box-shadow:0 0 0 1px rgba(139,178,210,.09),0 8px 26px rgba(139,178,210,.08)}
+.act.m-cold{border-left-color:rgba(var(--c-cold-rgb),.45)}
+.act.m-cold .tag{color:var(--cold);background:rgba(var(--c-cold-rgb),.10);border-color:rgba(var(--c-cold-rgb),.24)}
+.act.m-cold:hover{border-left-color:var(--cold);box-shadow:0 0 0 1px rgba(var(--c-cold-rgb),.09),0 8px 26px rgba(var(--c-cold-rgb),.08)}
 /* 静 */
-.act.m-silent{border-left-color:rgba(136,146,160,.42)}
-.act.m-silent .tag{color:var(--silent);background:rgba(136,146,160,.09);border-color:rgba(136,146,160,.2)}
-.act.m-silent:hover{border-left-color:var(--silent);background:linear-gradient(180deg,#14181e,#0e1116)}
+.act.m-silent{border-left-color:rgba(var(--t-ink-rgb),.42)}
+.act.m-silent .tag{color:var(--silent);background:rgba(var(--t-ink-rgb),.09);border-color:rgba(var(--t-ink-rgb),.2)}
+.act.m-silent:hover{border-left-color:var(--silent);background:linear-gradient(180deg,var(--c-night),var(--c-night))}
 /* 走 */
-.act.m-move{border-left-color:rgba(201,162,94,.55)}
-.act.m-move .tag{color:var(--gold);background:rgba(201,162,94,.10);border-color:rgba(201,162,94,.26)}
-.act.m-move:hover{border-left-color:var(--gold);box-shadow:0 0 0 1px rgba(201,162,94,.1),0 8px 26px rgba(201,162,94,.09)}
+.act.m-move{border-left-color:rgba(var(--c-gold-rgb),.55)}
+.act.m-move .tag{color:var(--gold);background:rgba(var(--c-gold-rgb),.10);border-color:rgba(var(--c-gold-rgb),.26)}
+.act.m-move:hover{border-left-color:var(--gold);box-shadow:0 0 0 1px rgba(var(--c-gold-rgb),.1),0 8px 26px rgba(var(--c-gold-rgb),.09)}
 /* 落笔 */
-.act.m-verdict{border-left-color:rgba(180,82,63,.45)}
-.act.m-verdict .tag{color:#c9714f;background:rgba(180,82,63,.10);border-color:rgba(180,82,63,.24)}
+.act.m-verdict{border-left-color:rgba(var(--c-crack-rgb),.45)}
+.act.m-verdict .tag{color:var(--c-crack);background:rgba(var(--c-crack-rgb),.10);border-color:rgba(var(--c-crack-rgb),.24)}
 .act.m-verdict:hover{border-left-color:var(--crack)}
 
 /* ============ 结局 ============ */
@@ -1007,8 +1077,8 @@ html.fx-l5 *{transition-duration:.08s!important}
   width:170px;height:230px;margin:0 auto 30px;position:relative;
 }
 .endglass .lyr{
-  position:absolute;inset:0;border:1px solid rgba(186,214,240,.2);border-radius:3px;
-  background:linear-gradient(118deg,rgba(186,214,240,.08),rgba(186,214,240,0) 45%,rgba(186,214,240,.05));
+  position:absolute;inset:0;border:1px solid rgba(var(--c-glass-rgb),.2);border-radius:3px;
+  background:linear-gradient(118deg,rgba(var(--c-glass-rgb),.08),rgba(var(--c-glass-rgb),0) 45%,rgba(var(--c-glass-rgb),.05));
   opacity:0;transition:opacity .9s ease;
 }
 .endglass .lyr.on{opacity:1}
@@ -1022,7 +1092,7 @@ html.fx-l5 *{transition-duration:.08s!important}
 .endglass .num{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   font-family:var(--sans);font-size:30px;letter-spacing:.03em;color:var(--ink);
-  text-shadow:0 0 26px rgba(201,162,94,.28);
+  text-shadow:0 0 26px rgba(var(--c-gold-rgb),.28);
 }
 .endglass .num i{font-style:normal;font-size:12px;color:var(--dim);margin-left:3px}
 .end-title{
@@ -1043,14 +1113,14 @@ html.fx-l5 *{transition-duration:.08s!important}
 /* ============ 弹窗 ============ */
 #mask{
   position:fixed;inset:0;z-index:80;display:none;
-  background:rgba(4,5,7,.76);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  background:rgba(var(--c-night-rgb),.76);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
   align-items:center;justify-content:center;padding:22px;
 }
 #mask.on{display:flex}
 .dlg{
   width:100%;max-width:440px;max-height:82vh;overflow-y:auto;
-  background:#12151b;border:1px solid var(--line);border-radius:13px;padding:24px;
-  box-shadow:0 30px 80px rgba(0,0,0,.7);animation:rise .3s both;
+  background:var(--c-night);border:1px solid var(--line);border-radius:13px;padding:24px;
+  box-shadow:0 30px 80px rgba(var(--c-night-rgb),.7);animation:rise .3s both;
 }
 .dlg h3{margin:0 0 14px;font-size:16px;font-weight:400;color:var(--gold);letter-spacing:.1em}
 .dlg p{margin:0 0 15px;font-size:14.5px;color:var(--ink2);line-height:1.85}
@@ -1061,20 +1131,20 @@ html.fx-l5 *{transition-duration:.08s!important}
   border:1px solid var(--line);background:transparent;color:var(--ink2);transition:.18s;
 }
 .btn:hover{border-color:var(--gold2);color:var(--gold)}
-.btn.solid{background:var(--gold);border-color:var(--gold);color:#14150f}
-.btn.solid:hover{background:#dcbb74;color:#14150f}
+.btn.solid{background:var(--gold);border-color:var(--gold);color:var(--c-night)}
+.btn.solid:hover{background:var(--c-warm);color:var(--c-night)}
 .gl{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:7px}
 .gl li{
   display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink2);
-  border:1px solid rgba(255,255,255,.05);border-radius:7px;padding:9px 12px;background:rgba(255,255,255,.02);
+  border:1px solid rgba(var(--t-paper-rgb),.05);border-radius:7px;padding:9px 12px;background:rgba(var(--t-paper-rgb),.02);
 }
-.gl li.lock{color:#5a564e}
+.gl li.lock{color:var(--t-dim2)}
 .gl li b{font-family:var(--sans);font-size:10.5px;color:var(--gold2);letter-spacing:.16em;flex:0 0 auto}
-.gl li.lock b{color:#4a4740}
+.gl li.lock b{color:var(--t-dim2)}
 .gl li s{flex:1;text-decoration:none}
 .spec{list-style:none;margin:0 0 16px;padding:0}
 .spec li{
-  display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.045);
+  display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(var(--t-paper-rgb),.045);
   font-size:13px;color:var(--ink2);line-height:1.7;
 }
 .spec li b{
@@ -1085,8 +1155,8 @@ html.fx-l5 *{transition-duration:.08s!important}
 
 #foot{
   position:fixed;bottom:0;left:0;right:0;z-index:20;
-  font-family:var(--sans);font-size:10px;color:#4a4740;letter-spacing:.1em;
-  background:linear-gradient(180deg,rgba(7,8,10,0),rgba(7,8,10,.94) 48%);
+  font-family:var(--sans);font-size:10px;color:var(--t-dim2);letter-spacing:.1em;
+  background:linear-gradient(180deg,rgba(var(--c-night-rgb),0),rgba(var(--c-night-rgb),.94) 48%);
   padding:20px 20px 11px;text-align:center;pointer-events:none;
 }
 
@@ -1115,7 +1185,7 @@ html.fx-l5 *{transition-duration:.08s!important}
 #rc{
   position:fixed;inset:0;z-index:190;display:none;
   align-items:center;justify-content:center;padding:20px;
-  background:rgba(4,5,7,.92);
+  background:rgba(var(--c-night-rgb),.92);
   -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
   animation:rcIn .38s ease both;
 }
@@ -1123,10 +1193,10 @@ html.fx-l5 *{transition-duration:.08s!important}
 @keyframes rcIn{from{opacity:0}to{opacity:1}}
 .rc-card{
   width:100%;max-width:392px;max-height:88vh;overflow:auto;
-  border:1px solid rgba(201,162,94,.28);
-  background:linear-gradient(180deg,rgba(19,20,23,.97),rgba(9,10,12,.99));
+  border:1px solid rgba(var(--c-gold-rgb),.28);
+  background:linear-gradient(180deg,rgba(var(--c-night-rgb),.97),rgba(var(--c-night-rgb),.99));
   border-radius:9px;overflow-x:hidden;
-  box-shadow:0 30px 90px rgba(0,0,0,.72);
+  box-shadow:0 30px 90px rgba(var(--c-night-rgb),.72);
   animation:rcUp .55s cubic-bezier(.2,.8,.3,1) both;
 }
 @keyframes rcUp{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
@@ -1135,22 +1205,22 @@ html.fx-l5 *{transition-duration:.08s!important}
 .rc-body{padding:13px 16px 15px}
 .rc-k{
   font-family:ui-monospace,Menlo,monospace;font-size:9px;
-  letter-spacing:.30em;color:rgba(201,162,94,.74);text-transform:uppercase;
+  letter-spacing:.30em;color:rgba(var(--c-gold-rgb),.74);text-transform:uppercase;
 }
 .rc-name{font-size:19px;margin-top:6px;letter-spacing:.05em}
-.rc-name i{font-style:normal;font-size:11.5px;color:#8a857a;margin-left:9px}
-.rc-role{font-size:12px;color:#8a857a;margin-top:5px;letter-spacing:.08em}
-.rc-cap{font-size:13.5px;line-height:1.95;color:#cdc8bc;margin-top:9px}
+.rc-name i{font-style:normal;font-size:11.5px;color:var(--t-ink);margin-left:9px}
+.rc-role{font-size:12px;color:var(--t-ink);margin-top:5px;letter-spacing:.08em}
+.rc-cap{font-size:13.5px;line-height:1.95;color:var(--t-paper);margin-top:9px}
 .rc-foot{
   display:flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 0 4px;font-size:10.5px;letter-spacing:.26em;color:rgba(201,162,94,.52);
+  padding:12px 0 4px;font-size:10.5px;letter-spacing:.26em;color:rgba(var(--c-gold-rgb),.52);
 }
-.rc-foot i{width:4px;height:4px;border-radius:50%;background:rgba(201,162,94,.8);animation:rcDot 1.7s ease-in-out infinite}
+.rc-foot i{width:4px;height:4px;border-radius:50%;background:rgba(var(--c-gold-rgb),.8);animation:rcDot 1.7s ease-in-out infinite}
 @keyframes rcDot{0%,100%{opacity:.22}50%{opacity:1}}
 /* 人物头像小签：常驻在场感 */
 .rc-chip{
   width:21px;height:21px;border-radius:50%;object-fit:cover;
-  border:1px solid rgba(201,162,94,.52);
+  border:1px solid rgba(var(--c-gold-rgb),.52);
   vertical-align:-6px;margin-right:8px;
   filter:brightness(.9) saturate(.66);
 }
@@ -1163,7 +1233,7 @@ html.fx-l5 *{transition-duration:.08s!important}
    ROAM3D 界面层 — 第一人称漫游 HUD
    只在 body.r3-on 时显示，不干扰原 2.5D 舞台
    ============================================================ */
-#r3-host{position:fixed;inset:0;z-index:6;display:none;background:#07080a}
+#r3-host{position:fixed;inset:0;z-index:6;display:none;background:var(--c-night)}
 body.r3-on #r3-host{display:block}
 #r3-canvas{display:block;width:100%;height:100%;touch-action:none}
 
@@ -1172,7 +1242,7 @@ body.r3-on #r3-host{display:block}
   position:fixed;top:60px;left:50%;transform:translateX(-50%);
   z-index:12;display:none;align-items:center;gap:12px;
   padding:7px 15px;border-radius:20px;
-  background:rgba(10,12,15,.72);border:1px solid rgba(201,162,94,.22);
+  background:rgba(var(--c-night-rgb),.72);border:1px solid rgba(var(--c-gold-rgb),.22);
   -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
   color:var(--gold);font-family:var(--serif);font-size:13px;letter-spacing:.09em;
   white-space:nowrap;pointer-events:none;
@@ -1183,31 +1253,31 @@ body.r3-on #r3-bar{display:flex}
 #r3-bar .hint{color:var(--dim);font-size:11px}
 
 /* 模式切换按钮（挂在 HUD 里） */
-.hb.r3-btn{color:var(--gold);border-color:rgba(201,162,94,.5)}
-body.r3-on .hb.r3-btn{background:var(--gold);color:#12100c;border-color:var(--gold)}
+.hb.r3-btn{color:var(--gold);border-color:rgba(var(--c-gold-rgb),.5)}
+body.r3-on .hb.r3-btn{background:var(--gold);color:var(--c-night);border-color:var(--gold)}
 
 /* 虚拟摇杆（移动端） */
 #r3-stick{
   position:fixed;left:22px;bottom:26px;z-index:13;width:104px;height:104px;
   border-radius:50%;display:none;
-  background:radial-gradient(circle,rgba(201,162,94,.10),rgba(10,12,15,.5));
-  border:1px solid rgba(201,162,94,.3);touch-action:none;
+  background:radial-gradient(circle,rgba(var(--c-gold-rgb),.10),rgba(var(--c-night-rgb),.5));
+  border:1px solid rgba(var(--c-gold-rgb),.3);touch-action:none;
 }
 body.r3-on #r3-stick{display:block}
 #r3-nub{
   position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;
-  border-radius:50%;background:rgba(201,162,94,.55);
-  border:1px solid rgba(231,226,215,.5);box-shadow:0 0 14px rgba(201,162,94,.28);
+  border-radius:50%;background:rgba(var(--c-gold-rgb),.55);
+  border:1px solid rgba(var(--t-paper-rgb),.5);box-shadow:0 0 14px rgba(var(--c-gold-rgb),.28);
 }
 #r3-movehint{
   position:fixed;right:20px;bottom:30px;z-index:12;display:none;
-  color:rgba(166,160,148,.62);font-size:11px;font-family:var(--sans);
+  color:rgba(var(--t-ink-rgb),.62);font-size:11px;font-family:var(--sans);
   letter-spacing:.12em;text-align:right;line-height:1.8;pointer-events:none;
 }
 body.r3-on #r3-movehint{display:block}
 
 /* 3D 模式下压暗原 HUD 的品牌区，避免遮住 3D 画面 */
-body.r3-on #hud{background:linear-gradient(180deg,rgba(7,8,10,.86),rgba(7,8,10,0))}
+body.r3-on #hud{background:linear-gradient(180deg,rgba(var(--c-night-rgb),.86),rgba(var(--c-night-rgb),0))}
 body.r3-on #stage{opacity:0!important}
 body.r3-on #hotspots{display:none}
 
@@ -1231,7 +1301,7 @@ body.r3-on #rc{ display:none!important }
   position:fixed;left:0;right:0;bottom:0;z-index:11;
   display:none;pointer-events:none;
   padding:12vh 26px 26px;
-  background:linear-gradient(180deg,transparent 0%,rgba(5,6,8,.62) 45%,rgba(5,6,8,.88) 100%);
+  background:linear-gradient(180deg,transparent 0%,rgba(var(--c-night-rgb),.62) 45%,rgba(var(--c-night-rgb),.88) 100%);
   font-family:var(--serif);color:var(--ink);
   font-size:15.5px;line-height:2.0;letter-spacing:.02em;
   max-height:46vh;overflow:hidden;
@@ -1241,7 +1311,7 @@ body.r3-on #r3-sub{display:block}
   margin:0 0 10px;max-width:760px;margin-left:auto;margin-right:auto;
   opacity:0;transform:translateY(6px);
   animation:r3line .8s both cubic-bezier(.2,.7,.3,1);
-  text-shadow:0 1px 8px rgba(0,0,0,.9);
+  text-shadow:0 1px 8px rgba(var(--c-night-rgb),.9);
 }
 #r3-sub p.gap{height:6px;margin:0}
 #r3-sub p.note{color:var(--gold);font-size:13.5px;letter-spacing:.06em}
@@ -1257,14 +1327,14 @@ body.r3-on #r3-lights{display:flex}
 #r3-lights button{
   width:58px;height:58px;border-radius:50%;
   font-family:var(--serif);font-size:15px;letter-spacing:.06em;
-  border:1px solid rgba(201,162,94,.4);background:rgba(10,12,15,.72);
+  border:1px solid rgba(var(--c-gold-rgb),.4);background:rgba(var(--c-night-rgb),.72);
   color:var(--ink2);cursor:pointer;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   transition:all .22s;
 }
-#r3-lights button[data-l="warm"]{border-color:rgba(224,184,119,.6);color:var(--warm)}
-#r3-lights button[data-l="cold"]{border-color:rgba(139,178,210,.6);color:var(--cold)}
-#r3-lights button[data-l="silent"]{border-color:rgba(136,146,160,.55);color:var(--silent)}
+#r3-lights button[data-l="warm"]{border-color:rgba(var(--c-warm-rgb),.6);color:var(--warm)}
+#r3-lights button[data-l="cold"]{border-color:rgba(var(--c-cold-rgb),.6);color:var(--cold)}
+#r3-lights button[data-l="silent"]{border-color:rgba(var(--t-ink-rgb),.55);color:var(--silent)}
 #r3-lights button:active{transform:scale(.94)}
 #r3-lights button.off{opacity:.28;pointer-events:none}
 
@@ -1273,7 +1343,7 @@ body.r3-on #r3-lights{display:flex}
   position:fixed;top:50%;left:50%;transform:translate(-50%,38px);
   z-index:12;display:none;pointer-events:none;
   padding:7px 16px;border-radius:16px;
-  background:rgba(10,12,15,.78);border:1px solid rgba(201,162,94,.3);
+  background:rgba(var(--c-night-rgb),.78);border:1px solid rgba(var(--c-gold-rgb),.3);
   color:var(--gold);font-family:var(--serif);font-size:12.5px;letter-spacing:.08em;
   white-space:nowrap;
 }
@@ -1294,7 +1364,7 @@ body.r3-on #foot{display:none!important}  /* 「进度自动保存」在空间�
 #sn-sub,#sn-line{
   position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;
   padding:11vh 26px 26px;max-height:46vh;overflow:hidden;
-  background:linear-gradient(180deg,transparent 0%,rgba(5,6,8,.62) 45%,rgba(5,6,8,.88) 100%);
+  background:linear-gradient(180deg,transparent 0%,rgba(var(--c-night-rgb),.62) 45%,rgba(var(--c-night-rgb),.88) 100%);
   font-family:var(--serif);color:var(--ink);
   font-size:15.5px;line-height:2.0;letter-spacing:.02em;
 }
@@ -1302,7 +1372,7 @@ body.r3-on #foot{display:none!important}  /* 「进度自动保存」在空间�
 #sn-sub.on{display:block}
 #sn-line{opacity:0;transition:opacity .45s ease}
 #sn-line.on{opacity:1}
-#sn-sub p,#sn-who,#sn-text{max-width:760px;margin-left:auto;margin-right:auto;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+#sn-sub p,#sn-who,#sn-text{max-width:760px;margin-left:auto;margin-right:auto;text-shadow:0 1px 8px rgba(var(--c-night-rgb),.9)}
 #sn-sub p{margin-top:0;margin-bottom:10px;opacity:0;transform:translateY(6px);animation:r3line .8s both cubic-bezier(.2,.7,.3,1)}
 #sn-sub p.note{color:var(--gold);font-size:13.5px;letter-spacing:.06em}
 #sn-who{margin-bottom:6px;color:var(--gold);font-family:var(--sans);font-size:12px;letter-spacing:.3em}
@@ -1315,24 +1385,24 @@ body.r3-on #foot{display:none!important}  /* 「进度自动保存」在空间�
 #sn-lights.on{display:flex}
 .sn-light{
   min-width:58px;min-height:58px;padding:8px 13px;border-radius:29px;cursor:pointer;text-align:center;
-  border:1px solid rgba(201,162,94,.4);background:rgba(10,12,15,.72);color:var(--ink2);
+  border:1px solid rgba(var(--c-gold-rgb),.4);background:rgba(var(--c-night-rgb),.72);color:var(--ink2);
   font-family:var(--serif);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:all .22s;
 }
 .sn-light b{display:block;font-size:15px;letter-spacing:.06em;font-weight:600}
 .sn-light b,.sn-light s{white-space:nowrap}
 .sn-light s{display:block;margin-top:2px;text-decoration:none;opacity:.75;font-family:var(--sans);font-size:10.5px;letter-spacing:.08em}
-.sn-light[data-k="warm"]{border-color:rgba(224,184,119,.6);color:var(--warm)}
-.sn-light[data-k="cold"]{border-color:rgba(139,178,210,.6);color:var(--cold)}
-.sn-light[data-k="silent"]{border-color:rgba(136,146,160,.55);color:var(--silent)}
+.sn-light[data-k="warm"]{border-color:rgba(var(--c-warm-rgb),.6);color:var(--warm)}
+.sn-light[data-k="cold"]{border-color:rgba(var(--c-cold-rgb),.6);color:var(--cold)}
+.sn-light[data-k="silent"]{border-color:rgba(var(--t-ink-rgb),.55);color:var(--silent)}
 .sn-light:active{transform:scale(.94)}
-.sn-light.on{background:rgba(201,162,94,.2)}
+.sn-light.on{background:rgba(var(--c-gold-rgb),.2)}
 
 /* 沉默倒计时会连续显示 8 秒，放在画面下三分之一处，不挡正中的玻璃罩与画 */
 #sn-prompt{
   position:fixed;left:50%;bottom:31%;transform:translate(-50%,38px);z-index:12;
   display:none;pointer-events:none;white-space:nowrap;
   padding:7px 16px;border-radius:16px;
-  background:rgba(10,12,15,.78);border:1px solid rgba(201,162,94,.3);
+  background:rgba(var(--c-night-rgb),.78);border:1px solid rgba(var(--c-gold-rgb),.3);
   color:var(--gold);font-family:var(--serif);font-size:12.5px;letter-spacing:.08em;
 }
 #sn-prompt:not(:empty){display:block;animation:r3cue .3s both}
@@ -1366,9 +1436,12 @@ html.fx-l5 #sn-sub p,html.fx-l5 #sn-text,html.fx-l5 #sn-prompt{animation:none;op
   <div class="st-img" id="st-a"></div>
   <div class="st-img" id="st-b"></div>
   <div id="st-tint"></div>
+  <div id="st-lift" aria-hidden="true"></div>
+  <div id="st-key" aria-hidden="true"></div>
   <!-- ↓ VFX 三件套，顺序不可调换：dim（房间属性）→ fx（介质）→ dust（最前景） -->
   <div id="st-dim"  aria-hidden="true"></div>
   <div id="st-fx"   aria-hidden="true"></div>
+  <div id="st-rim"  aria-hidden="true"></div>
   <div id="st-dust" aria-hidden="true"></div>
   <div id="st-vig"></div>
   <div id="st-code"></div>
@@ -1410,7 +1483,7 @@ html.fx-l5 #sn-sub p,html.fx-l5 #sn-text,html.fx-l5 #sn-prompt{animation:none;op
 
 <header id="hud">
   <div class="hud-in">
-    <div class="brand">今晚玻璃还在，但信任碎了<small>DENON · <span id="nclock">02:17</span></small><span class="ver">v20261210</span></div>
+    <div class="brand">今晚玻璃还在，但信任碎了<small>DENON · <span id="nclock">02:17</span></small><span class="ver">v20261212</span></div>
     <div class="hud-r">
       <div class="gm">
         <span class="gm-num" id="g-num">5.4<i>cm</i></span>
@@ -1431,7 +1504,7 @@ html.fx-l5 #sn-sub p,html.fx-l5 #sn-text,html.fx-l5 #sn-prompt{animation:none;op
 
   <!-- ============ 入口 ============ -->
   <section class="screen on" id="s-title">
-    <div class="tt-kick">互 动 叙 事 装 置<span class="tt-ver">v20261210 · 史实订正 · 六级降级</span></div>
+    <div class="tt-kick">互 动 叙 事 装 置<span class="tt-ver">v20261212 · 夜巡分镜美术对位 · 史实订正 · 六级降级</span></div>
     <div class="tt-frame">
       <div class="fr"></div>
       <div class="gp"></div>
@@ -2685,8 +2758,8 @@ function hud(){
     var word = n[2] > 0 ? '信任 ' + n[2] : (n[2] < 0 ? '不信任 ' + Math.abs(n[2]) : '未表态');
     return '<div class="' + cls + '" title="' + n[1] + '：' + word + '" aria-label="' + n[1] + '：' + word + '"><span class="col"><i style="height:' + lvl.toFixed(0) + '%"></i>' +
       '<svg class="crk" viewBox="0 0 13 22" preserveAspectRatio="none">' +
-      '<path d="M3 2 L7 9 L4 13 L8 20" fill="none" stroke="rgba(210,110,86,.9)" stroke-width="1"/>' +
-      '<path d="M9 5 L6 11 L10 15" fill="none" stroke="rgba(210,110,86,.6)" stroke-width=".8"/>' +
+      '<path d="M3 2 L7 9 L4 13 L8 20" fill="none" stroke="#b4523f" stroke-width="1"/>' +
+      '<path d="M9 5 L6 11 L10 15" fill="none" stroke="#b4523f" stroke-opacity=".6" stroke-width=".8"/>' +
       '</svg></span><em>' + n[0] + '</em></div>';
   }).join('');
 
@@ -2707,6 +2780,7 @@ var stRoom = null;
 function applyLight(light){
   stTint.className = (light === 'warm' || light === 'cold') ? light : '';
   stageEl.classList.toggle('dark', light === 'silent');
+  try{ pushStageSched(false, false); }catch(e){}   /* ART-PASS：换光后重算色温档（熄灯不留暖光） */
 }
 function paintStage(room, light){
   var url = RMAP[room];
@@ -3021,13 +3095,34 @@ var GLASS_RAMP_SEC = 8.0;
 
 /* §2.1 六维表。S3 熄灯已有完整实现（.blackout/.adapt/#scene.nolight/body.lightsout），
    本层在 S3 全部归零、交棒；pane:null 表示「继承进入前的值，不回落」。 */
+/* ── ART-PASS v20261212 · 色温阶梯（分镜集六档）────────────────────────
+   2700K 暖黄 → 3400K 暖灰 → 4300K 青灰 → 5000K 冷灰 → 5600K 铅灰 → 熄灯。
+   每档五项：主光色温 k、暖冷占比 warm/cold、暗部抬升 lift、颗粒 grain/gpx、浮尘 dust。
+   熄灯档 warm=0，主光归零，不残留暖光。 */
+var TEMP = {
+  K0:{name:'2700K 暖黄',k:2700,warm:.88,cold:.12,lift:.10,grain:.10,gpx:96, dust:.12},
+  K1:{name:'3400K 暖灰',k:3400,warm:.66,cold:.34,lift:.12,grain:.20,gpx:120,dust:.24},
+  K2:{name:'4300K 青灰',k:4300,warm:.44,cold:.56,lift:.14,grain:.34,gpx:150,dust:.38},
+  K3:{name:'5000K 冷灰',k:5000,warm:.24,cold:.76,lift:.16,grain:.44,gpx:180,dust:.30},
+  K4:{name:'5600K 铅灰',k:5600,warm:.08,cold:.92,lift:.18,grain:.54,gpx:220,dust:0},
+  OFF:{name:'熄灯',k:0,warm:0,cold:1,lift:.05,grain:.34,gpx:180,dust:0,liftCold:true}
+};
+var VFX_TEMP = 'K0';
+function detectTemp(s){
+  var T = 'K0';
+  if(s === 'S3' || (stageEl && stageEl.classList.contains('dark'))) T = 'OFF';   /* 熄灯进行中 / 用「熄灯」提问 */
+  else if(s === 'S5') T = 'K4';                               /* 落笔之后 */
+  else if(s === 'S4' || s === 'S2') T = 'K3';                 /* 对质 / 玻璃加厚 */
+  else { var n = (S && S.steps) || 0; T = (n >= 16) ? 'K2' : ((n >= 8 || s === 'S1') ? 'K1' : 'K0'); }
+  return T;
+}
 var STAGECSS = {
-  S0:{dim:0,   bloom:0,   dust:0,   grain:.06, hue:.08, pane:1.00},
-  S1:{dim:.06, bloom:.05, dust:.22, grain:.18, hue:.14, pane:1.06},
-  S2:{dim:.14, bloom:.22, dust:.38, grain:.34, hue:.26, pane:1.22},
-  S3:{dim:0,   bloom:0,   dust:0,   grain:0,   hue:0,   pane:null},
-  S4:{dim:.05, bloom:.06, dust:.30, grain:.42, hue:.20, pane:1.16},
-  S5:{dim:0,   bloom:.28, dust:0,   grain:0,   hue:.10, pane:1.30}
+  S0:{dim:0,   bloom:0,   dust:.12, grain:.10, hue:.08, pane:1.00},
+  S1:{dim:.06, bloom:.05, dust:.24, grain:.20, hue:.14, pane:1.06},
+  S2:{dim:.14, bloom:.22, dust:.30, grain:.44, hue:.26, pane:1.22},
+  S3:{dim:0,   bloom:0,   dust:0,   grain:.34, hue:0,   pane:null},
+  S4:{dim:.05, bloom:.06, dust:.30, grain:.44, hue:.20, pane:1.16},
+  S5:{dim:0,   bloom:.28, dust:0,   grain:.54, hue:.10, pane:1.30}
 };
 var VFX_CUR = 'S0', VFX_PREV = 'S0';
 var VFX_MAX  = {grain:0, pane:1.00};        /* V-2 单向累积器；newRun() 重置；不入 localStorage */
@@ -3074,23 +3169,32 @@ function pushStage(force){
   var dur = (s === 'S3') ? 0 : (leavingBlackout ? 1600 : 1200);
 
   /* V-2：介质磨损单向，光与空气双向。pane:null = 继承不回落 */
-  var gBase = c.grain, pBase = (c.pane == null) ? VFX_MAX.pane : c.pane;
+  var T = detectTemp(s), tC = TEMP[T];
+  var gBase = Math.max(c.grain, tC.grain), pBase = (c.pane == null) ? VFX_MAX.pane : c.pane;
   if(gBase > VFX_MAX.grain) VFX_MAX.grain = gBase;
   if(pBase > VFX_MAX.pane ) VFX_MAX.pane  = pBase;
 
   /* 跳过无意义的重复写：值没变就不碰 style（避免白触发过渡） */
-  if(!force && !changed && Math.abs(prog01 - VFX_LAST.prog) < 0.02
+  if(!force && !changed && T === VFX_TEMP && Math.abs(prog01 - VFX_LAST.prog) < 0.02
             && Math.abs(sil01 - VFX_LAST.sil) < 0.02) return;
+  VFX_TEMP = T;
   VFX_LAST = {prog:prog01, sil:sil01};
 
   var r = document.documentElement.style;
   r.setProperty('--stage-dur',   dur + 'ms');
   r.setProperty('--stage-dim',   (c.dim   + 0.05 * sil01).toFixed(3));
   r.setProperty('--stage-bloom', (c.bloom + 0.06 * sil01 + 0.05 * prog01).toFixed(3));
-  r.setProperty('--stage-dust',  (c.dust  * (1 - 0.45 * sil01)).toFixed(3));
+  r.setProperty('--stage-dust',  (tC.dust * (1 - 0.45 * sil01)).toFixed(3));   /* 浮尘密度按档 */
   r.setProperty('--stage-hue',   (c.hue   + 0.06 * prog01).toFixed(3));
   r.setProperty('--stage-grain', VFX_MAX.grain.toFixed(3));
   r.setProperty('--stage-pane',  VFX_MAX.pane.toFixed(3));
+  /* ART-PASS：色温阶梯六档 —— 主光色温、暖冷占比、暗部抬升、颗粒尺度一并写入 */
+  r.setProperty('--st-warm',     tC.warm.toFixed(3));
+  r.setProperty('--st-cold',     tC.cold.toFixed(3));
+  r.setProperty('--st-lift',     tC.lift.toFixed(3));
+  r.setProperty('--st-lift-c',   tC.liftCold ? 'var(--c-cold)' : 'var(--c-warm)');
+  r.setProperty('--st-grain-px', tC.gpx + 'px');
+  document.documentElement.setAttribute('data-temp', tC.name);
 
   /* ⑥ 声音联动口：只在阶段真正变化的那一次发，不是每步都发。
      T 我填 null —— 音频侧 L2628 已经在算了，我不代劳也不复制。 */
@@ -4512,7 +4616,9 @@ window.__FX = {
   label: function(){ return FX_LABELS[FX_TIER]; },
   set: function(n){ applyFxTier(n, true); return FX_TIER; },
   auto: function(on){ FX_AUTO = !!on; return FX_AUTO; },
-  reduced: function(){ return MOTION_REDUCED; }
+  reduced: function(){ return MOTION_REDUCED; },
+  temp: function(){ return VFX_TEMP; },          /* ART-PASS：当前色温档 K0–K4 / OFF */
+  kelvin: function(){ return TEMP[VFX_TEMP]; }
 };
 
 function enterPlay(){
@@ -8306,6 +8412,7 @@ function loadModel(cb){
       R.model.traverse(function(o){
         if(o.isMesh && o.material){
           o.material.envMapIntensity = 0.5;
+          try{ artMaterials(o); }catch(err){}      /* ART-PASS：材质包浆 */
           o.castShadow = false; o.receiveShadow = false;
           /* 蒙娜丽莎画心：贴卢浮宫 C2RMF 官方扫描件（内联公有领域素材）。
              建模时画布是纯色占位，这里在运行时补上真实贴图，不引入外部请求。 */
@@ -8325,6 +8432,7 @@ function loadModel(cb){
           }
         }
       });
+      try{ artGlass(R); }catch(err){}
       cb(true);
     }, function(err){ console.warn('GLB parse failed',err); cb(false); });
   }catch(e){ console.warn('GLB load error',e); cb(false); }
@@ -8334,16 +8442,25 @@ function buildScene(){
   R.scene=new THREE.Scene();
   R.scene.background=new THREE.Color(0x07080a);
   R.scene.fog=new THREE.FogExp2(0x07080a,0.024);
-  // 夜展厅灯光：环境弱光 + 每房间暖射灯（随阶段联动）
-  var amb=new THREE.AmbientLight(0x4a5464,0.72); R.scene.add(amb); R.lights={amb:amb};
-  var hemi=new THREE.HemisphereLight(0x7c8ca6,0x1a1410,0.46); R.scene.add(hemi); R.lights.hemi=hemi;
+  /* ART-PASS v20261212 · 光位（分镜集：低照度钨丝暖光打底 + 冷蓝应急灯只勾轮廓）
+     · 补光：冷蓝环境光，低强度，只负责把暗部抬到能看见墙面转折，不铺面。
+     · 主光：每间一盏钨丝射灯，从「上偏西」斜打，不再是顶光平铺。
+     · 轮廓：一盏低角度冷蓝平行光（应急灯方向），只勾肩线、地脚线、器物边棱。 */
+  var amb=new THREE.AmbientLight(0x8bb2d2,0.18); R.scene.add(amb); R.lights={amb:amb};
+  var hemi=new THREE.HemisphereLight(0x8bb2d2,0x1f3a2e,0.12); R.scene.add(hemi); R.lights.hemi=hemi;
+  var rim=new THREE.DirectionalLight(0x8bb2d2,0.26);
+  rim.position.set(-0.55,0.22,1); R.scene.add(rim); R.lights.rim=rim;
   Object.keys(ROOMS).forEach(function(k){
     var info=ROOMS[k];
-    var s=new THREE.SpotLight(0xffd2a4,2.6,16,Math.PI/3.2,.65,1.0);
-    s.position.set(info.x,3.2,info.z);
-    s.target.position.set(info.x,0,info.z);
+    var s=new THREE.SpotLight(0xe0b877,2.6,18,Math.PI/3.4,.72,1.0);
+    s.position.set(info.x-1.5,3.15,info.z-1.1);
+    s.target.position.set(info.x+0.25,0.8,info.z-0.5);
     R.scene.add(s); R.scene.add(s.target); R.lights[k]=s;
   });
+  /* 画灯：轨道上那组钨丝射灯，只照画心 —— 玻璃透光，画心必须透出来（分镜：第三组轨道灯照着画） */
+  var pic=new THREE.SpotLight(0xe0b877,1.5,6,Math.PI/7,.6,1.0);
+  pic.position.set(0,2.84,-2.55); pic.target.position.set(0,1.72,-2.79);
+  R.scene.add(pic); R.scene.add(pic.target); R.lights.pic=pic;
   buildHotspots();
 }
 function buildHotspots(){
@@ -8351,7 +8468,7 @@ function buildHotspots(){
   var geo=new THREE.SphereGeometry(0.085,12,10);
   Object.keys(HOT3D).forEach(function(room){
     HOT3D[room].forEach(function(h){
-      var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x9fd8ff,transparent:true,opacity:.92,depthTest:false}));
+      var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xb0cee8,transparent:true,opacity:.80,depthTest:false}));
       m.position.set(h.x,h.y,h.z);
       m.renderOrder=999;
       m.userData={hot:h,room:room,t:Math.random()*6};
@@ -8363,31 +8480,41 @@ function syncSeen(m){
   try{
     var h=m.userData.hot;
     var seen=(typeof HS_SEEN!=='undefined'&&HS_SEEN[h.id])||(typeof S!=='undefined'&&S&&S.seen&&S.seen['hs_'+h.id]);
-    m.material.color.setHex(seen?0x8a7140:0x9fd8ff);
-    m.material.opacity=seen?.55:.92;
+    m.material.color.setHex(seen?0x8a7140:0xb0cee8);
+    m.material.opacity=seen?.55:.80;
   }catch(e){}
 }
 function refreshHotspots(){ R.hotspots.forEach(syncSeen); }
 
-/* ---------- 阶段灯光联动 ---------- */
+/* ---------- 阶段灯光联动（ART-PASS：按色温阶梯六档）---------- */
+var _artWarm = new THREE.Color(0xe0b877), _artCold = new THREE.Color(0x8bb2d2);
 function applyStageLight(){
   if(!R.ready||!R.lights) return;
-  var dim=0,hue=0;
+  var warm=0.88,cold=0.12,lift=0.10, dark=false;
   try{
-    var cs=getComputedStyle(document.documentElement);
-    dim=parseFloat(cs.getPropertyValue('--stage-dim'))||0;
-    hue=parseFloat(cs.getPropertyValue('--stage-hue'))||0;
+    var cs=getComputedStyle(document.documentElement), f=function(k,d){ var v=parseFloat(cs.getPropertyValue(k)); return isNaN(v)?d:v; };
+    warm=f('--st-warm',.88); cold=f('--st-cold',.12); lift=f('--st-lift',.10);
   }catch(e){}
   var dark=document.body.classList.contains('lightsout')||
-           document.getElementById('stage').classList.contains('blackout');
+           document.getElementById('stage').classList.contains('blackout')||
+           document.getElementById('stage').classList.contains('dark');       /* ART-PASS：熄灯提问同样不留暖光 */
+  var kc=_artWarm.clone().lerp(_artCold,cold);           /* 主光色温随阶梯偏冷 */
   Object.keys(ROOMS).forEach(function(k){
     var s=R.lights[k]; if(!s) return;
-    s.intensity=dark?0.02:Math.max(0.15,(1-dim)*2.6);
-    s.color.setHex(hue>0.2?0xa8c8e8:0xffd0a0);
+    s.intensity=dark?0:Math.max(0.15,warm*2.6);           /* 熄灯档主光归零，不残留暖光 */
+    s.color.copy(kc);
   });
-  R.lights.amb.intensity=dark?0.06:0.72;
-  R.lights.hemi.intensity=dark?0.04:0.46;
+  if(R.lights.rim) R.lights.rim.intensity=dark?0.30:(0.20+cold*0.50);
+  if(R.lights.pic){ R.lights.pic.intensity=dark?0:(0.6+warm*1.3); R.lights.pic.color.copy(kc); }   /* 画灯随色温，熄灯归零 */
+  R.lights.amb.intensity=dark?0.06:(0.09+lift*0.9);       /* 暗部抬升量：只抬黑位，不铺面 */
+  R.lights.hemi.intensity=dark?0.04:0.12;
   R.scene.fog.density=dark?0.05:0.024;
+  if(ART.glass){
+    var e=dark?0.62:(0.34+cold*0.26), i;
+    for(i=0;i<ART.glass.edge.length;i++) ART.glass.edge[i].material.opacity=e;
+    ART.glass.self.material.opacity=dark?0.18:(0.26+cold*0.14);
+    if(ART.glass.ilya) ART.glass.ilya.traverse(function(o){ if(o.isMesh) o.material.opacity=dark?0.08:0.15; });
+  }
 }
 
 /* ---------- 行走 / 碰撞 ---------- */
@@ -8446,9 +8573,11 @@ function loop(t){
   var dt=Math.min(0.05,(t-(R.lastT||t))/1000); R.lastT=t;
   var moving=!!(R.keys.w||R.keys.a||R.keys.s||R.keys.d);
   updateCamera(dt);
+  if(R.frame%20===0) artPollStage();             /* ART-PASS：色温阶梯 → 三维灯光 */
+  try{ artUpdateGlass(R); }catch(e){}          /* ART-PASS：玻璃里的人物倒影 */
   R.hotspots.forEach(function(m){
-    m.userData.t+=dt*2.4;
-    m.scale.setScalar(1+Math.sin(m.userData.t)*0.16);
+    m.userData.t+=dt*1.05;                           /* ART-PASS：呼吸放慢、幅度收窄 */
+    m.scale.setScalar(1+Math.sin(m.userData.t)*0.08);
   });
   /* 空间叙事：走近听见 / 站定沉默 / 换光问话 */
   try{ if(window.SN&&window.SN.tick) window.SN.tick(dt,{x:R.pos.x,z:R.pos.z},moving); }catch(e){}
@@ -8576,6 +8705,156 @@ function leave(){
   try{ var st=document.getElementById('stage'); if(st) st.classList.remove('dark'); }catch(e){}
 }
 
+/* ==========================================================================
+   ART-PASS v20261212 —— 三维侧美术：材质包浆 / 玻璃反射 / 分档灯光同步
+   只改绘制与灯光，不碰模型几何、热点语义、行走与叙事。
+   ========================================================================== */
+var ART = {noise:null, glass:null, sig:''};
+var ART_C = {warm:0xe0b877, cold:0x8bb2d2, glass:0xb0cee8, night:0x07080a, goldD:0x8a7140, wall:0x1f3a2e, uv:0x592ad6};
+
+/* 包浆噪声：128px 程序化画布（零外部请求），作 bumpMap 给旧木 / 鎏金 / 石地 / 纸张 */
+function artNoise(){
+  if(ART.noise) return ART.noise;
+  var c = document.createElement('canvas'); c.width = c.height = 128;
+  var g = c.getContext('2d'), img = g.createImageData(128,128), d = img.data;
+  for(var i = 0; i < d.length; i += 4){ var v = 128 + (Math.random() * 2 - 1) * 46; d[i] = d[i+1] = d[i+2] = v; d[i+3] = 255; }
+  g.putImageData(img,0,0);
+  var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3,3);
+  ART.noise = t; return t;
+}
+
+/* 画心贴图坐标：建模时画心是个方盒，UV 是盒体展开图，正面只落到垫图的一个碎片上，
+   原版因此看不到《蒙娜丽莎》。这里只把 +Z 那一格的 UV 修成整幅图，垫图与材质原样（C2RMF 公有领域扫描件）。 */
+function artMonaUV(o){
+  var g = o.geometry, pos = g.attributes.position, nor = g.attributes.normal, uv = g.attributes.uv;
+  if(!pos || !nor || !uv) return;
+  g.computeBoundingBox();
+  var b = g.boundingBox, w = b.max.x - b.min.x, h = b.max.y - b.min.y;
+  for(var i = 0; i < pos.count; i++){
+    if(nor.getZ(i) > 0.9) uv.setXY(i, (pos.getX(i) - b.min.x) / w, (pos.getY(i) - b.min.y) / h);
+    else uv.setXY(i, 0.002, 0.002);
+  }
+  uv.needsUpdate = true;
+  /* 画心位置：建模时内框 mona_frame_in 是个实心木盒（z ±0.06），把画心（z ±0.015）整个包在里面，
+     原版露出来的一直是木盒正面。热点 mona 的坐标标在 z=-2.72 —— 作者本意画心就在那个面上，
+     这里把画心节点前移到该面（只动一个节点的位移，不动几何、热点与叙事）。 */
+  if(!o.userData.artMonaMoved){
+    o.position.z += 0.077;
+    o.userData.artMonaMoved = true;
+  }
+}
+
+/* 材质：只动身份明确的表面（展墙 / 鎏金 / 铜件 / 旧木 / 石地 / 纸 / 灯 / 屏 / 紫外管）。 */
+function artMaterials(o){
+  var m = o.material, n = (m && m.name) || '';
+  if(!m || !n) return;
+  if(n === 'mona_canvas'){ artMonaUV(o); return; }
+  if(!m.isMeshStandardMaterial) return;
+  var nz = artNoise(), touched = false;
+  if(n === 'wall_plaster'){ m.color.setHex(ART_C.wall); m.roughness = .94; touched = true; }                 /* 深绿展墙 */
+  else if(n === 'gold_trim'){ m.color.setHex(ART_C.goldD); m.metalness = .78; m.roughness = .52; m.bumpMap = nz; m.bumpScale = .0015; touched = true; }   /* 鎏金线脚：发乌 + 磨损 */
+  else if(n === 'brushed_metal'){ m.color.setHex(ART_C.goldD); m.metalness = .80; m.roughness = .46; m.bumpMap = nz; m.bumpScale = .002; touched = true; } /* 铜件 */
+  else if(n === 'dark_wood'){ m.roughness = .82; m.bumpMap = nz; m.bumpScale = .004; touched = true; }      /* 旧木 */
+  else if(n === 'stone_floor'){ m.roughness = .60; m.bumpMap = nz; m.bumpScale = .006; touched = true; }    /* 石地 */
+  else if(n === 'paper'){ m.roughness = .92; m.bumpMap = nz; m.bumpScale = .001; touched = true; }          /* 纸张纤维 */
+  else if(n === 'lamp_glow'){ m.emissive.setHex(ART_C.warm); touched = true; }                               /* 钨丝灯 */
+  else if(n === 'screen'){ m.emissive.setHex(ART_C.cold); m.emissiveIntensity = .42; touched = true; }       /* 老式监视器冷光 */
+  else if(n === 'uv_lamp'){ m.emissive.setHex(ART_C.uv); touched = true; }                                   /* 紫外灯管 */
+  if(touched) m.needsUpdate = true;
+}
+
+/* 玻璃母题：同一块玻璃既「反射人物」又「透出画心」。
+   ① 边棱高光：每块玻璃板的棱线（冷青色 LineSegments）
+   ② 内侧痕迹：贴在前面板画侧的一层——拇指印脊线 + 下沿旧痕
+   ③ 调查者自己的影子：随视点位置与距离变化的头肩剪影，站在画前就压在她脸上（不露正脸）
+   ④ 伊利亚的倒影：按镜面几何把他的人形镜像到玻璃后面，只在视线确实穿过玻璃板时出现 */
+function artGlass(R){
+  if(ART.glass || !R.model) return;
+  var G = {edge:[], self:null, ilya:null, gz:-1.81};
+  R.model.traverse(function(o){
+    if(!o.isMesh || !o.material || o.material.name !== 'glass') return;
+    var m = o.material;
+    m.opacity = .085; m.roughness = .04; m.metalness = .28; m.needsUpdate = true;      /* 板体减薄：玻璃感交给边棱 / 痕迹 / 倒影，画心必须透出来 */
+    var ln = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 20),
+      new THREE.LineBasicMaterial({color:ART_C.glass, transparent:true, opacity:.40}));
+    ln.renderOrder = 3; o.add(ln); G.edge.push(ln);
+  });
+  /* ② 内侧痕迹 */
+  var mc = document.createElement('canvas'); mc.width = 256; mc.height = 384;
+  var g = mc.getContext('2d');
+  g.clearRect(0,0,256,384);
+  var sm = g.createRadialGradient(150,104,4,150,104,62); sm.addColorStop(0,'rgba(255,255,255,.13)'); sm.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle = sm; g.fillRect(0,0,256,384);
+  g.strokeStyle = 'rgba(255,255,255,.34)'; g.lineWidth = 1.3;
+  for(var r = 4; r <= 40; r += 4.2){ g.beginPath(); g.ellipse(150,104,r * .78,r,0.18,0,Math.PI * 2); g.stroke(); }
+  g.strokeStyle = 'rgba(255,255,255,.13)'; g.lineWidth = 2.4; g.beginPath();
+  for(var x = 0; x <= 256; x += 8){ var y = 296 + Math.sin(x * .11) * 2.2; if(x === 0) g.moveTo(x,y); else g.lineTo(x,y); }
+  g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.09)'; g.lineWidth = 1.1;
+  g.beginPath(); g.moveTo(30,60); g.lineTo(96,210); g.stroke();
+  g.beginPath(); g.moveTo(214,40); g.lineTo(176,150); g.stroke();
+  var marks = new THREE.Mesh(new THREE.PlaneGeometry(.5,.75),
+    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(mc), color:ART_C.glass, transparent:true, opacity:.22, depthWrite:false, side:THREE.DoubleSide}));   /* 痕迹只做提示，画心必须透出来 */
+  marks.position.set(.08,1.66,G.gz - 0.006); marks.renderOrder = 2; R.scene.add(marks);
+  /* ③ 调查者的影子（头肩剪影，不露正脸） */
+  var sc = document.createElement('canvas'); sc.width = 128; sc.height = 192;
+  var s = sc.getContext('2d');
+  var hd = s.createRadialGradient(64,58,6,64,58,30); hd.addColorStop(0,'rgba(255,255,255,.92)'); hd.addColorStop(1,'rgba(255,255,255,0)');
+  s.fillStyle = hd; s.fillRect(0,0,128,140);
+  s.save(); s.translate(64,176); s.scale(1,.56);
+  var sh = s.createRadialGradient(0,0,10,0,0,64); sh.addColorStop(0,'rgba(255,255,255,.95)'); sh.addColorStop(1,'rgba(255,255,255,0)');
+  s.fillStyle = sh; s.fillRect(-70,-70,140,140); s.restore();
+  var self = new THREE.Mesh(new THREE.PlaneGeometry(1,1.5),
+    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc), color:ART_C.night, transparent:true, opacity:.34, depthWrite:false}));
+  self.renderOrder = 4; self.visible = false; R.scene.add(self);
+  /* ④ 伊利亚的倒影（镜面几何：z' = 2g − z，z 向取反） */
+  var src = R.scene.getObjectByName('figure_ilya');
+  if(src){
+    var cl = src.clone(true); cl.name = 'art_ilya_reflection';
+    cl.traverse(function(o){ if(o.isMesh){ o.material = new THREE.MeshBasicMaterial({color:ART_C.glass, transparent:true, opacity:.15, depthWrite:false, side:THREE.DoubleSide}); o.renderOrder = 5; } });
+    cl.visible = false; R.scene.add(cl); G.ilya = cl;
+  }
+  G.self = self; G.marks = marks; ART.glass = G;
+}
+
+function artUpdateGlass(R){
+  var G = ART.glass; if(!G || !R.on) return;
+  var p = R.camera.position, gz = G.gz, d = p.z - gz;
+  var facing = Math.cos(R.yaw) > 0.25;                       /* 面向画墙 */
+  var vis = facing && d > 0.25 && d < 6 && Math.abs(p.x) < 1.7;
+  G.self.visible = vis;
+  if(vis){
+    /* 镜像几何：影子落在玻璃面上的尺寸 = 身宽 × d/(2d)，恒为半身宽，不随距离放大 */
+    var w = 0.26;
+    G.self.position.set(Math.max(-.62,Math.min(.62,p.x)), p.y + 0.05 - 0.445 * w, gz + 0.004);
+    G.self.scale.set(w, w, 1);
+  }
+  var src = R.scene.getObjectByName('figure_ilya');
+  if(G.ilya && src){
+    G.ilya.position.set(src.position.x, src.position.y, 2 * gz - src.position.z);
+    G.ilya.scale.set(src.scale.x, src.scale.y, -src.scale.z);
+    G.ilya.rotation.y = -src.rotation.y;
+    var qz = 2 * gz - src.position.z, show = false;
+    if(facing && src.position.z > gz && (qz - p.z) < -0.001){
+      var t = (gz - p.z) / (qz - p.z), xh = p.x + t * (src.position.x - p.x);
+      show = t > 0 && t < 1 && Math.abs(xh) < 0.62;
+    }
+    G.ilya.visible = show && src.visible;
+  }
+}
+
+/* 色温阶梯变量变化 → 同步三维灯光（每 20 帧读一次，几乎无开销） */
+function artPollStage(){
+  var sig = '';
+  try{
+    var cs = getComputedStyle(document.documentElement);
+    sig = [cs.getPropertyValue('--st-warm'), cs.getPropertyValue('--st-cold'), cs.getPropertyValue('--st-lift'),
+           document.body.classList.contains('lightsout') ? 1 : 0,
+           document.getElementById('stage').classList.contains('blackout') ? 1 : 0].join('|');
+  }catch(e){}
+  if(sig !== ART.sig){ ART.sig = sig; applyStageLight(); }
+}
+
 window.R3={
   init:init, enter:enter, leave:leave, toggle:function(){return R.on?(leave(),false):enter();},
   on:function(){return R.on;},ready:function(){return R.ready;},allowed:roamAllowed,
@@ -8583,6 +8862,11 @@ window.R3={
   syncStage:function(){applyStageLight();refreshHotspots();},
   stats:function(){return {frame:R.frame,triangles:R.debug.triangles||0,calls:R.debug.calls||0,dpr:R.dpr,room:R.room,modelMeshes:R.model?R.model.children.length:0};},
   debugInfo:function(){return {monaMesh:R.debug.monaMesh||null,monaTextured:!!R.debug.monaTextured,monaErr:R.debug.monaErr||null,on:R.on,ready:R.ready};},
+  /* ART-PASS：只读验收探针 —— 玻璃层与分档灯光的当前状态 */
+  art:function(){var mn=R.scene?R.scene.getObjectByName('mona_canvas'):null, mm=mn&&mn.material, uv=mn&&mn.geometry.attributes.uv, im=mm&&mm.map&&mm.map.image;
+    return {glass:!!ART.glass,edges:ART.glass?ART.glass.edge.length:0,ilya:!!(ART.glass&&ART.glass.ilya),selfVisible:!!(ART.glass&&ART.glass.self.visible),
+      mona:{mesh:!!mn,map:!!(mm&&mm.map),img:im?[im.width,im.height]:null,color:mm?mm.color.getHexString():null,uv0:uv?[uv.getX(0),uv.getY(0),uv.getX(4),uv.getY(4)]:null,uvCount:uv?uv.count:0}};},
+  lights:function(){var o={};Object.keys(R.lights||{}).forEach(function(k){var l=R.lights[k];o[k]=[+l.intensity.toFixed(3),l.color.getHexString()];});return o;},
   testPick:function(x,y){return pickHotspot(x,y);},
   pos:function(){return {x:+R.pos.x.toFixed(2),z:+R.pos.z.toFixed(2),yaw:+R.yaw.toFixed(3)};},
   hotspots:function(){return R.hotspots.map(function(m){var v=m.position.clone().project(R.camera);return {id:m.userData.hot.id,sx:Math.round((v.x+1)*window.innerWidth/2),sy:Math.round((1-v.y)*window.innerHeight/2)};});}
@@ -8873,7 +9157,7 @@ window.__ROAM_NARR={ onEnter:onEnter, onLeave:onLeave, sync:syncFromState, fire:
       if(!window.R3){ alert('三维引擎未载入'); return; }
       if(!window.R3.allowed()){
         var d=document.createElement('div');
-        d.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;background:rgba(10,12,15,.95);border:1px solid rgba(201,162,94,.5);color:#e7e2d7;padding:18px 24px;font-family:var(--serif);font-size:14px;border-radius:8px;text-align:center';
+        d.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;background:rgba(var(--c-night-rgb),.95);border:1px solid rgba(var(--c-gold-rgb),.5);color:var(--t-paper);padding:18px 24px;font-family:var(--serif);font-size:14px;border-radius:8px;text-align:center';
         d.textContent='三维漫游已停用：系统开启了「减弱动效」或性能处于最省档。请在系统设置关闭减弱动效，或调高性能档位后重试。';
         document.body.appendChild(d); setTimeout(function(){d.remove();},4200);
         return;

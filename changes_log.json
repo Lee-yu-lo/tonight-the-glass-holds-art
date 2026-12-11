@@ -1,0 +1,2431 @@
+[
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "#07080a",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "#0d1014",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "rgba(19,23,29,.72)",
+  "new": "rgba(var(--c-night-rgb),.72)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "rgba(26,31,38,.86)",
+  "new": "rgba(var(--c-night-rgb),.86)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "#e7e2d7",
+  "new": "var(--t-paper)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "#a6a094",
+  "new": "var(--t-ink)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "#6d695f",
+  "new": "var(--t-dim)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "#4e4b44",
+  "new": "var(--t-dim2)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "#c9a25e",
+  "new": "var(--c-gold)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "#8a7140",
+  "new": "var(--c-gold-d)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "#e0b877",
+  "new": "var(--c-warm)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "#8bb2d2",
+  "new": "var(--c-cold)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "#8892a0",
+  "new": "var(--t-ink)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "#b4523f",
+  "new": "var(--c-crack)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "rgba(201,162,94,.18)",
+  "new": "rgba(var(--c-gold-rgb),.18)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › <style> :root",
+  "old": "rgba(176,206,232,.10)",
+  "new": "var(--c-glass-veil)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › body",
+  "old": "#171c24",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › body",
+  "old": "rgba(23,28,36,0)",
+  "new": "rgba(var(--c-night-rgb),0)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › body",
+  "old": "#12161d",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › body",
+  "old": "rgba(18,22,29,0)",
+  "new": "rgba(var(--c-night-rgb),0)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ============ 房间实景层（装置空间落实到屏幕） ============ */ #stage",
+  "old": "#050608",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-tint.warm",
+  "old": "rgba(214,163,86,.42)",
+  "new": "rgba(var(--c-gold-rgb),.42)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-tint.warm",
+  "old": "rgba(160,110,44,.16)",
+  "new": "rgba(var(--c-gold-d-rgb),.16)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-tint.cold",
+  "old": "rgba(126,176,214,.40)",
+  "new": "rgba(var(--c-cold-rgb),.40)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-tint.cold",
+  "old": "rgba(70,110,150,.16)",
+  "new": "rgba(var(--c-silent-rgb),.16)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 烘焙点 2/6 */ /* 暗角 + 底部压黑，保证文字可读 */ #st-vig",
+  "old": "rgba(5,6,8,.62)",
+  "new": "rgba(var(--c-night-rgb),.62)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 烘焙点 2/6 */ /* 暗角 + 底部压黑，保证文字可读 */ #st-vig",
+  "old": "rgba(5,6,8,.93)",
+  "new": "rgba(var(--c-night-rgb),.93)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 烘焙点 2/6 */ /* 暗角 + 底部压黑，保证文字可读 */ #st-vig",
+  "old": "rgba(5,6,8,.86)",
+  "new": "rgba(var(--c-night-rgb),.86)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 烘焙点 2/6 */ /* 暗角 + 底部压黑，保证文字可读 */ #st-vig",
+  "old": "rgba(5,6,8,.30)",
+  "new": "rgba(var(--c-night-rgb),.30)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 烘焙点 2/6 */ /* 暗角 + 底部压黑，保证文字可读 */ #st-vig",
+  "old": "rgba(5,6,8,.40)",
+  "new": "rgba(var(--c-night-rgb),.40)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 烘焙点 2/6 */ /* 暗角 + 底部压黑，保证文字可读 */ #st-vig",
+  "old": "rgba(5,6,8,.90)",
+  "new": "rgba(var(--c-night-rgb),.90)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 房间代号 */ #st-code",
+  "old": "rgba(201,162,94,.34)",
+  "new": "rgba(var(--c-gold-rgb),.34)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs::before",
+  "old": "rgba(214,178,110,.52)",
+  "new": "rgba(var(--c-warm-rgb),.52)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs::after",
+  "old": "rgba(226,196,132,.92)",
+  "new": "rgba(var(--c-warm-rgb),.92)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs::after",
+  "old": "rgba(214,178,110,.55)",
+  "new": "rgba(var(--c-warm-rgb),.55)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs::after",
+  "old": "rgba(214,178,110,.22)",
+  "new": "rgba(var(--c-warm-rgb),.22)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 看过的物件：光晕转为暗金，不再脉冲 —— 玩家能看出「这间房还剩什么没查」 */ .hs.seen::before",
+  "old": "rgba(150,132,96,.5)",
+  "new": "rgba(var(--c-gold-d-rgb),.5)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs.seen::after",
+  "old": "rgba(150,132,96,.62)",
+  "new": "rgba(var(--c-gold-d-rgb),.62)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 悬停/聚焦：放大并提亮（桌面 hover + 移动 :active） */ .hs:hover::before,.hs:active:",
+  "old": "rgba(240,214,158,.95)",
+  "new": "rgba(var(--c-warm-rgb),.95)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs:hover::after,.hs:active::after",
+  "old": "rgba(240,214,158,.75)",
+  "new": "rgba(var(--c-warm-rgb),.75)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 热点检视卡 */ #hs-tip",
+  "old": "rgba(4,5,7,.62)",
+  "new": "rgba(var(--c-night-rgb),.62)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs-in",
+  "old": "rgba(22,25,31,.97)",
+  "new": "rgba(var(--c-night-rgb),.97)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs-in",
+  "old": "rgba(12,14,18,.97)",
+  "new": "rgba(var(--c-night-rgb),.97)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs-in",
+  "old": "rgba(214,178,110,.34)",
+  "new": "rgba(var(--c-warm-rgb),.34)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs-in",
+  "old": "rgba(0,0,0,.7)",
+  "new": "rgba(var(--c-night-rgb),.7)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs-k",
+  "old": "rgba(201,162,94,.72)",
+  "new": "rgba(var(--c-gold-rgb),.72)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs-n",
+  "old": "#e8dcc4",
+  "new": "var(--c-warm)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs-d",
+  "old": "rgba(214,206,190,.86)",
+  "new": "rgba(var(--t-paper-rgb),.86)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs-foot",
+  "old": "rgba(214,178,110,.18)",
+  "new": "rgba(var(--c-warm-rgb),.18)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs-foot",
+  "old": "rgba(190,172,140,.62)",
+  "new": "rgba(var(--c-warm-rgb),.62)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .hs-foot i",
+  "old": "rgba(214,178,110,.4)",
+  "new": "rgba(var(--c-warm-rgb),.4)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ============ 玻璃层（随厚度加深） ============ */ #pane",
+  "old": "rgba(186,214,240,.055)",
+  "new": "rgba(var(--c-glass-rgb),.055)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ============ 玻璃层（随厚度加深） ============ */ #pane",
+  "old": "rgba(186,214,240,0)",
+  "new": "rgba(var(--c-glass-rgb),0)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ============ 玻璃层（随厚度加深） ============ */ #pane",
+  "old": "rgba(255,255,255,.028)",
+  "new": "rgba(var(--t-paper-rgb),.028)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ============ 玻璃层（随厚度加深） ============ */ #pane",
+  "old": "rgba(186,214,240,0)",
+  "new": "rgba(var(--c-glass-rgb),0)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ============ 玻璃层（随厚度加深） ============ */ #pane",
+  "old": "rgba(186,214,240,.05)",
+  "new": "rgba(var(--c-glass-rgb),.05)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ============ 玻璃层（随厚度加深） ============ */ #pane",
+  "old": "rgba(255,255,255,.02)",
+  "new": "rgba(var(--t-paper-rgb),.02)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #pane::before",
+  "old": "rgba(220,238,255,.07)",
+  "new": "rgba(var(--t-paper-rgb),.07)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #pane::after",
+  "old": "rgba(120,170,215,.09)",
+  "new": "rgba(var(--c-cold-rgb),.09)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #pane::after",
+  "old": "rgba(0,0,0,.35)",
+  "new": "rgba(var(--c-night-rgb),.35)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ============ HUD ============ */ #hud",
+  "old": "rgba(7,8,10,.9)",
+  "new": "rgba(var(--c-night-rgb),.9)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .brand .ver",
+  "old": "#c9a86a",
+  "new": "var(--c-gold)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .src-table summary",
+  "old": "#c9a86a",
+  "new": "var(--c-gold)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-ver",
+  "old": "#8a8577",
+  "new": "var(--t-ink)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .gm-panes span",
+  "old": "rgba(255,255,255,.055)",
+  "new": "rgba(var(--t-paper-rgb),.055)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .gm-panes span",
+  "old": "rgba(186,214,240,.13)",
+  "new": "rgba(var(--c-glass-rgb),.13)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .gm-panes span.on",
+  "old": "rgba(196,224,248,.62)",
+  "new": "rgba(var(--c-glass-rgb),.62)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .gm-panes span.on",
+  "old": "rgba(150,190,225,.34)",
+  "new": "rgba(var(--c-cold-rgb),.34)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .gm-panes span.on",
+  "old": "rgba(200,226,248,.5)",
+  "new": "rgba(var(--c-glass-rgb),.5)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .gm-panes span.on",
+  "old": "rgba(170,210,245,.28)",
+  "new": "rgba(var(--c-glass-rgb),.28)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tl .col",
+  "old": "rgba(255,255,255,.05)",
+  "new": "rgba(var(--t-paper-rgb),.05)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tl .col",
+  "old": "rgba(201,162,94,.16)",
+  "new": "rgba(var(--c-gold-rgb),.16)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tl .col i",
+  "old": "rgba(201,162,94,.28)",
+  "new": "rgba(var(--c-gold-rgb),.28)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tl.neg .col i",
+  "old": "rgba(180,82,63,.3)",
+  "new": "rgba(var(--c-crack-rgb),.3)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tl.neg .col",
+  "old": "rgba(180,82,63,.5)",
+  "new": "rgba(var(--c-crack-rgb),.5)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tl.zero .col i",
+  "old": "rgba(140,136,128,.5)",
+  "new": "rgba(var(--t-ink-rgb),.5)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tl.zero .col i",
+  "old": "rgba(140,136,128,.14)",
+  "new": "rgba(var(--t-ink-rgb),.14)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-main",
+  "old": "#f4efe3",
+  "new": "var(--t-paper)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-main",
+  "old": "#cfc5ae",
+  "new": "var(--c-warm)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-main",
+  "old": "#9a8f74",
+  "new": "var(--c-gold-d)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-main",
+  "old": "rgba(201,162,94,.14)",
+  "new": "rgba(var(--c-gold-rgb),.14)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-frame .fr",
+  "old": "rgba(201,162,94,.42)",
+  "new": "rgba(var(--c-gold-rgb),.42)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-frame .fr",
+  "old": "rgba(201,162,94,.1)",
+  "new": "rgba(var(--c-gold-rgb),.1)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-frame .fr",
+  "old": "rgba(201,162,94,.05)",
+  "new": "rgba(var(--c-gold-rgb),.05)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-frame .fr::before",
+  "old": "rgba(201,162,94,.20)",
+  "new": "rgba(var(--c-gold-rgb),.20)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-frame .fr::before",
+  "old": "rgba(201,162,94,0)",
+  "new": "rgba(var(--c-gold-rgb),0)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-frame .fr::before",
+  "old": "rgba(201,162,94,.10)",
+  "new": "rgba(var(--c-gold-rgb),.10)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-frame .fr::before",
+  "old": "rgba(201,162,94,0)",
+  "new": "rgba(var(--c-gold-rgb),0)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-frame .gp",
+  "old": "rgba(186,214,240,.22)",
+  "new": "rgba(var(--c-glass-rgb),.22)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-frame .gp",
+  "old": "rgba(186,214,240,.075)",
+  "new": "rgba(var(--c-glass-rgb),.075)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-frame .gp",
+  "old": "rgba(186,214,240,0)",
+  "new": "rgba(var(--c-glass-rgb),0)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-frame .gp",
+  "old": "rgba(186,214,240,.045)",
+  "new": "rgba(var(--c-glass-rgb),.045)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-frame .alarm",
+  "old": "rgba(180,82,63,.6)",
+  "new": "rgba(var(--c-crack-rgb),.6)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .btn-main",
+  "old": "#14150f",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .btn-main",
+  "old": "#dcbb74",
+  "new": "var(--c-warm)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .btn-main",
+  "old": "rgba(201,162,94,.2)",
+  "new": "rgba(var(--c-gold-rgb),.2)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .btn-main:hover",
+  "old": "rgba(201,162,94,.3)",
+  "new": "rgba(var(--c-gold-rgb),.3)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .tt-resume",
+  "old": "rgba(201,162,94,.22)",
+  "new": "rgba(var(--c-gold-rgb),.22)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rl-card",
+  "old": "rgba(255,255,255,.05)",
+  "new": "rgba(var(--t-paper-rgb),.05)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rl-card",
+  "old": "rgba(201,162,94,.3)",
+  "new": "rgba(var(--c-gold-rgb),.3)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rl-demo",
+  "old": "rgba(255,255,255,.022)",
+  "new": "rgba(var(--t-paper-rgb),.022)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rl-demo",
+  "old": "rgba(255,255,255,.05)",
+  "new": "rgba(var(--t-paper-rgb),.05)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* demo 1 · 走 */ .d-walk .rm",
+  "old": "rgba(201,162,94,.3)",
+  "new": "rgba(var(--c-gold-rgb),.3)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .d-walk .b",
+  "old": "rgba(201,162,94,.11)",
+  "new": "rgba(var(--c-gold-rgb),.11)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .d-walk .dot",
+  "old": "rgba(201,162,94,.7)",
+  "new": "rgba(var(--c-gold-rgb),.7)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .d-walk .trk",
+  "old": "rgba(201,162,94,.35)",
+  "new": "rgba(var(--c-gold-rgb),.35)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* demo 2 · 看 */ .d-look .sq",
+  "old": "rgba(186,214,240,.28)",
+  "new": "rgba(var(--c-glass-rgb),.28)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .d-look .ring",
+  "old": "rgba(139,178,210,.4)",
+  "new": "rgba(var(--c-cold-rgb),.4)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .d-ask i:nth-child(1)",
+  "old": "rgba(224,184,119,.6)",
+  "new": "rgba(var(--c-warm-rgb),.6)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .d-ask i:nth-child(1)",
+  "old": "rgba(224,184,119,.28)",
+  "new": "rgba(var(--c-warm-rgb),.28)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .d-ask i:nth-child(2)",
+  "old": "rgba(139,178,210,.6)",
+  "new": "rgba(var(--c-cold-rgb),.6)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .d-ask i:nth-child(2)",
+  "old": "rgba(139,178,210,.26)",
+  "new": "rgba(var(--c-cold-rgb),.26)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .d-ask i:nth-child(3)",
+  "old": "rgba(136,146,160,.5)",
+  "new": "rgba(var(--t-ink-rgb),.5)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .bf-block h3",
+  "old": "rgba(201,162,94,.22)",
+  "new": "rgba(var(--c-gold-rgb),.22)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .bf-block p",
+  "old": "rgba(216,208,192,.9)",
+  "new": "rgba(var(--t-paper-rgb),.9)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .bf-block b",
+  "old": "#e6d9bd",
+  "new": "var(--c-warm)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .bf-ul li",
+  "old": "rgba(210,202,186,.88)",
+  "new": "rgba(var(--t-paper-rgb),.88)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .bf-ul li::before",
+  "old": "rgba(201,162,94,.62)",
+  "new": "rgba(var(--c-gold-rgb),.62)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .bf-ul li b",
+  "old": "#e6d9bd",
+  "new": "var(--c-warm)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ============ 平面图 ============ */ #planwrap",
+  "old": "rgba(17,21,27,.9)",
+  "new": "rgba(var(--c-night-rgb),.9)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ============ 平面图 ============ */ #planwrap",
+  "old": "rgba(11,13,17,.9)",
+  "new": "rgba(var(--c-night-rgb),.9)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #planwrap::after",
+  "old": "rgba(255,255,255,.012)",
+  "new": "rgba(var(--t-paper-rgb),.012)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .shell",
+  "old": "rgba(201,162,94,.2)",
+  "new": "rgba(var(--c-gold-rgb),.2)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .path",
+  "old": "rgba(201,162,94,.15)",
+  "new": "rgba(var(--c-gold-rgb),.15)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .path.lit",
+  "old": "rgba(201,162,94,.55)",
+  "new": "rgba(var(--c-gold-rgb),.55)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .room rect.rb",
+  "old": "rgba(255,255,255,.026)",
+  "new": "rgba(var(--t-paper-rgb),.026)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .room rect.rb",
+  "old": "rgba(255,255,255,.085)",
+  "new": "rgba(var(--t-paper-rgb),.085)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .room.hid rect.rb",
+  "old": "rgba(255,255,255,.16)",
+  "new": "rgba(var(--t-paper-rgb),.16)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › @keyframes vfx-zone-pulse{ 0%",
+  "old": "rgba(255,255,255,.16)",
+  "new": "rgba(var(--t-paper-rgb),.16)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › 50%",
+  "old": "rgba(255,255,255,.92)",
+  "new": "rgba(var(--t-paper-rgb),.92)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › 100%",
+  "old": "rgba(255,255,255,.16)",
+  "new": "rgba(var(--t-paper-rgb),.16)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .room.vis rect.rb",
+  "old": "rgba(255,255,255,.04)",
+  "new": "rgba(var(--t-paper-rgb),.04)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .room.vis rect.rb",
+  "old": "rgba(201,162,94,.2)",
+  "new": "rgba(var(--c-gold-rgb),.2)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .room.here rect.rb",
+  "old": "rgba(201,162,94,.10)",
+  "new": "rgba(var(--c-gold-rgb),.10)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .room.tap rect.rb",
+  "old": "rgba(201,162,94,.42)",
+  "new": "rgba(var(--c-gold-rgb),.42)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .room.tap:hover rect.rb",
+  "old": "rgba(201,162,94,.16)",
+  "new": "rgba(var(--c-gold-rgb),.16)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .mona",
+  "old": "rgba(201,162,94,.5)",
+  "new": "rgba(var(--c-gold-rgb),.5)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .mona",
+  "old": "rgba(201,162,94,.07)",
+  "new": "rgba(var(--c-gold-rgb),.07)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .mona-fill",
+  "old": "rgba(201,162,94,.12)",
+  "new": "rgba(var(--c-gold-rgb),.12)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .cam",
+  "old": "rgba(139,178,210,.45)",
+  "new": "rgba(var(--c-cold-rgb),.45)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .brush",
+  "old": "rgba(224,184,119,.4)",
+  "new": "rgba(var(--c-warm-rgb),.4)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #plan .desk",
+  "old": "rgba(255,255,255,.14)",
+  "new": "rgba(var(--t-paper-rgb),.14)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 光点脉冲：动画 SVG 的 r 属性 = 每帧重绘。改成 transform:scale() 后落到 A 档（合成器）。 圆心的 cx",
+  "old": "rgba(201,162,94,.16)",
+  "new": "rgba(var(--c-gold-rgb),.16)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #me .dot",
+  "old": "rgba(255,255,255,.5)",
+  "new": "rgba(var(--t-paper-rgb),.5)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ============ 场景 ============ */ .meta",
+  "old": "rgba(5,6,8,.93)",
+  "new": "rgba(var(--c-night-rgb),.93)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #scene .blk",
+  "old": "rgba(0,0,0,.78)",
+  "new": "rgba(var(--c-night-rgb),.78)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #scene .blk",
+  "old": "rgba(0,0,0,.42)",
+  "new": "rgba(var(--c-night-rgb),.42)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .blk.note",
+  "old": "rgba(201,162,94,.055)",
+  "new": "rgba(var(--c-gold-rgb),.055)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .blk.note",
+  "old": "rgba(201,162,94,0)",
+  "new": "rgba(var(--c-gold-rgb),0)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .blk.hit",
+  "old": "#cbb68e",
+  "new": "var(--c-warm)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .blk.miss",
+  "old": "#ab9a8d",
+  "new": "var(--t-ink)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .wring .bg",
+  "old": "rgba(136,146,160,.2)",
+  "new": "rgba(var(--t-ink-rgb),.2)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 烘焙点 4/6 */ /* 熄灯：拆掉那张卡片 —— 文字浮在无边的黑里 */ #scene.nolight",
+  "old": "rgba(0,0,0,.985)",
+  "new": "rgba(var(--c-night-rgb),.985)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #scene.nolight .blk",
+  "old": "#5a5f66",
+  "new": "var(--t-dim)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #scene.nolight .blk.note",
+  "old": "rgba(201,162,94,.10)",
+  "new": "rgba(var(--c-gold-rgb),.10)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #breath .orb",
+  "old": "rgba(136,146,160,.34)",
+  "new": "rgba(var(--t-ink-rgb),.34)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 门框暗带：走过一道门 */ #doorbar",
+  "old": "#000",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-dim",
+  "old": "#030407",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-fx",
+  "old": "rgba(92,106,126,.34)",
+  "new": "rgba(var(--c-silent-rgb),.34)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-fx",
+  "old": "rgba(70,84,102,.18)",
+  "new": "rgba(var(--c-wall-rgb),.18)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-fx",
+  "old": "rgba(38,46,58,.06)",
+  "new": "rgba(var(--t-dim2-rgb),.06)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-fx::before",
+  "old": "rgba(206,216,230,.22)",
+  "new": "rgba(var(--t-paper-rgb),.22)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-fx::before",
+  "old": "rgba(180,196,214,.11)",
+  "new": "rgba(var(--t-paper-rgb),.11)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-dust",
+  "old": "rgba(226,232,240,.85)",
+  "new": "rgba(var(--t-paper-rgb),.85)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-dust",
+  "old": "rgba(226,232,240,.62)",
+  "new": "rgba(var(--t-paper-rgb),.62)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-dust",
+  "old": "rgba(226,232,240,.70)",
+  "new": "rgba(var(--t-paper-rgb),.70)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-dust",
+  "old": "rgba(226,232,240,.55)",
+  "new": "rgba(var(--t-paper-rgb),.55)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-dust",
+  "old": "rgba(226,232,240,.66)",
+  "new": "rgba(var(--t-paper-rgb),.66)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-dust",
+  "old": "rgba(226,232,240,.50)",
+  "new": "rgba(var(--t-paper-rgb),.50)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-dust",
+  "old": "rgba(226,232,240,.44)",
+  "new": "rgba(var(--t-paper-rgb),.44)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #st-dust",
+  "old": "rgba(226,232,240,.40)",
+  "new": "rgba(var(--t-paper-rgb),.40)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .blk.miss.cracked::after",
+  "old": "rgba(210,110,86,.9)",
+  "new": "#b4523f",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .blk.miss.cracked::after",
+  "old": "rgba(210,110,86,.6)",
+  "new": "#b4523f",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 记号：1px 白十字，永久到本局结束。它是唯一的叙事信息，不加 .lowfx 关它 */ .vfx-mk",
+  "old": "rgba(255,255,255,.9)",
+  "new": "rgba(var(--t-paper-rgb),.9)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 记号：1px 白十字，永久到本局结束。它是唯一的叙事信息，不加 .lowfx 关它 */ .vfx-mk",
+  "old": "rgba(255,255,255,.9)",
+  "new": "rgba(var(--t-paper-rgb),.9)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 记号：1px 白十字，永久到本局结束。它是唯一的叙事信息，不加 .lowfx 关它 */ .vfx-mk",
+  "old": "rgba(255,255,255,.9)",
+  "new": "rgba(var(--t-paper-rgb),.9)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 记号：1px 白十字，永久到本局结束。它是唯一的叙事信息，不加 .lowfx 关它 */ .vfx-mk",
+  "old": "rgba(255,255,255,.9)",
+  "new": "rgba(var(--t-paper-rgb),.9)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ── VFX-05 揭示卡的实体质感（§3.5）── */ .rc-card",
+  "old": "rgba(201,162,94,.24)",
+  "new": "rgba(var(--c-gold-rgb),.24)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ── VFX-05 揭示卡的实体质感（§3.5）── */ .rc-card",
+  "old": "rgba(255,255,255,.07)",
+  "new": "rgba(var(--t-paper-rgb),.07)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ── VFX-05 揭示卡的实体质感（§3.5）── */ .rc-card",
+  "old": "rgba(6,8,11,.85)",
+  "new": "rgba(var(--c-night-rgb),.85)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ── VFX-05 揭示卡的实体质感（§3.5）── */ .rc-card",
+  "old": "rgba(255,255,255,.04)",
+  "new": "rgba(var(--t-paper-rgb),.04)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ── VFX-05 揭示卡的实体质感（§3.5）── */ .rc-card",
+  "old": "rgba(0,0,0,.55)",
+  "new": "rgba(var(--c-night-rgb),.55)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ── VFX-05 揭示卡的实体质感（§3.5）── */ .rc-card",
+  "old": "rgba(0,0,0,.72)",
+  "new": "rgba(var(--c-night-rgb),.72)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rc-dot",
+  "old": "rgba(201,162,94,.55)",
+  "new": "rgba(var(--c-gold-rgb),.55)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rc-img",
+  "old": "#050608",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-cctv .live",
+  "old": "rgba(126,176,214,.20)",
+  "new": "rgba(var(--c-cold-rgb),.20)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-cctv .live",
+  "old": "rgba(70,110,150,.10)",
+  "new": "rgba(var(--c-silent-rgb),.10)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-cctv .live",
+  "old": "rgba(126,176,214,.20)",
+  "new": "rgba(var(--c-cold-rgb),.20)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-cctv .live",
+  "old": "rgba(70,110,150,.10)",
+  "new": "rgba(var(--c-silent-rgb),.10)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-cctv .live",
+  "old": "rgba(126,176,214,.20)",
+  "new": "rgba(var(--c-cold-rgb),.20)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-cctv .live",
+  "old": "rgba(70,110,150,.10)",
+  "new": "rgba(var(--c-silent-rgb),.10)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-cctv .live",
+  "old": "rgba(126,176,214,.20)",
+  "new": "rgba(var(--c-cold-rgb),.20)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-cctv .live",
+  "old": "rgba(70,110,150,.10)",
+  "new": "rgba(var(--c-silent-rgb),.10)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-cctv .live",
+  "old": "rgba(126,176,214,.20)",
+  "new": "rgba(var(--c-cold-rgb),.20)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-cctv .live",
+  "old": "rgba(70,110,150,.10)",
+  "new": "rgba(var(--c-silent-rgb),.10)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 坏屏拍板第 4 块（设计案 §3.2 为最新权威；三份文档口径打架，见仲裁 §五 ⑥） */ .vfx-cctv .dead",
+  "old": "rgba(226,232,240,.14)",
+  "new": "rgba(var(--t-paper-rgb),.14)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-cctv .scan",
+  "old": "rgba(226,232,240,.16)",
+  "new": "rgba(var(--t-paper-rgb),.16)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-lamp",
+  "old": "rgba(226,234,244,.20)",
+  "new": "rgba(var(--t-paper-rgb),.20)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-lamp",
+  "old": "rgba(200,214,232,.09)",
+  "new": "rgba(var(--t-paper-rgb),.09)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-sh",
+  "old": "rgba(0,0,0,.62)",
+  "new": "rgba(var(--c-night-rgb),.62)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .vfx-sh",
+  "old": "rgba(0,0,0,0)",
+  "new": "rgba(var(--c-night-rgb),0)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 信任为负：同一条 path、同一个色 —— 全场唯一允许的红色 */ .vfx-sh.neg::after",
+  "old": "rgba(210,110,86,.9)",
+  "new": "#b4523f",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 信任为负：同一条 path、同一个色 —— 全场唯一允许的红色 */ .vfx-sh.neg::after",
+  "old": "rgba(210,110,86,.6)",
+  "new": "#b4523f",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ── VFX-12 走廊两趟脚印（§3.12）── 一进一出，脚距有差别 */ .vfx-foot",
+  "old": "rgba(226,232,240,.30)",
+  "new": "rgba(var(--t-paper-rgb),.30)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ── VFX-12 走廊两趟脚印（§3.12）── 一进一出，脚距有差别 */ .vfx-foot",
+  "old": "rgba(226,232,240,.30)",
+  "new": "rgba(var(--t-paper-rgb),.30)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 雪花屏是降级阶梯里第一个被关的 */ html.lowfx .panel, html.lowfx #rc",
+  "old": "rgba(19,23,29,.90)",
+  "new": "rgba(var(--c-night-rgb),.90)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › html.lowfx2 .rc-card",
+  "old": "rgba(255,255,255,.07)",
+  "new": "rgba(var(--t-paper-rgb),.07)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › html.lowfx2 .rc-card",
+  "old": "rgba(6,8,11,.85)",
+  "new": "rgba(var(--c-night-rgb),.85)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › html.lowfx2 .rc-card",
+  "old": "rgba(255,255,255,.04)",
+  "new": "rgba(var(--t-paper-rgb),.04)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › html.lowfx2 .rc-card",
+  "old": "rgba(0,0,0,.55)",
+  "new": "rgba(var(--c-night-rgb),.55)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › html.fx-l5 .panel,html.fx-l5 #rc",
+  "old": "rgba(19,23,29,.92)",
+  "new": "rgba(var(--c-night-rgb),.92)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act",
+  "old": "rgba(255,255,255,.055)",
+  "new": "rgba(var(--t-paper-rgb),.055)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act",
+  "old": "rgba(255,255,255,.16)",
+  "new": "rgba(var(--t-paper-rgb),.16)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act .tag",
+  "old": "rgba(255,255,255,.045)",
+  "new": "rgba(var(--t-paper-rgb),.045)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act .tag",
+  "old": "rgba(255,255,255,.08)",
+  "new": "rgba(var(--t-paper-rgb),.08)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act:hover",
+  "old": "#fff",
+  "new": "var(--t-paper)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act:hover",
+  "old": "#1e232c",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act:hover",
+  "old": "#161a21",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 暖 */ .act.m-warm",
+  "old": "rgba(224,184,119,.5)",
+  "new": "rgba(var(--c-warm-rgb),.5)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-warm .tag",
+  "old": "rgba(224,184,119,.10)",
+  "new": "rgba(var(--c-warm-rgb),.10)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-warm .tag",
+  "old": "rgba(224,184,119,.24)",
+  "new": "rgba(var(--c-warm-rgb),.24)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-warm:hover",
+  "old": "rgba(224,184,119,.09)",
+  "new": "rgba(var(--c-warm-rgb),.09)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-warm:hover",
+  "old": "rgba(224,184,119,.08)",
+  "new": "rgba(var(--c-warm-rgb),.08)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 冷 */ .act.m-cold",
+  "old": "rgba(139,178,210,.45)",
+  "new": "rgba(var(--c-cold-rgb),.45)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-cold .tag",
+  "old": "rgba(139,178,210,.10)",
+  "new": "rgba(var(--c-cold-rgb),.10)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-cold .tag",
+  "old": "rgba(139,178,210,.24)",
+  "new": "rgba(var(--c-cold-rgb),.24)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-cold:hover",
+  "old": "rgba(139,178,210,.09)",
+  "new": "rgba(var(--c-cold-rgb),.09)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-cold:hover",
+  "old": "rgba(139,178,210,.08)",
+  "new": "rgba(var(--c-cold-rgb),.08)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 静 */ .act.m-silent",
+  "old": "rgba(136,146,160,.42)",
+  "new": "rgba(var(--t-ink-rgb),.42)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-silent .tag",
+  "old": "rgba(136,146,160,.09)",
+  "new": "rgba(var(--t-ink-rgb),.09)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-silent .tag",
+  "old": "rgba(136,146,160,.2)",
+  "new": "rgba(var(--t-ink-rgb),.2)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-silent:hover",
+  "old": "#14181e",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-silent:hover",
+  "old": "#0e1116",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 走 */ .act.m-move",
+  "old": "rgba(201,162,94,.55)",
+  "new": "rgba(var(--c-gold-rgb),.55)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-move .tag",
+  "old": "rgba(201,162,94,.10)",
+  "new": "rgba(var(--c-gold-rgb),.10)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-move .tag",
+  "old": "rgba(201,162,94,.26)",
+  "new": "rgba(var(--c-gold-rgb),.26)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-move:hover",
+  "old": "rgba(201,162,94,.1)",
+  "new": "rgba(var(--c-gold-rgb),.1)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-move:hover",
+  "old": "rgba(201,162,94,.09)",
+  "new": "rgba(var(--c-gold-rgb),.09)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 落笔 */ .act.m-verdict",
+  "old": "rgba(180,82,63,.45)",
+  "new": "rgba(var(--c-crack-rgb),.45)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-verdict .tag",
+  "old": "#c9714f",
+  "new": "var(--c-crack)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-verdict .tag",
+  "old": "rgba(180,82,63,.10)",
+  "new": "rgba(var(--c-crack-rgb),.10)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .act.m-verdict .tag",
+  "old": "rgba(180,82,63,.24)",
+  "new": "rgba(var(--c-crack-rgb),.24)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .endglass .lyr",
+  "old": "rgba(186,214,240,.2)",
+  "new": "rgba(var(--c-glass-rgb),.2)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .endglass .lyr",
+  "old": "rgba(186,214,240,.08)",
+  "new": "rgba(var(--c-glass-rgb),.08)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .endglass .lyr",
+  "old": "rgba(186,214,240,0)",
+  "new": "rgba(var(--c-glass-rgb),0)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .endglass .lyr",
+  "old": "rgba(186,214,240,.05)",
+  "new": "rgba(var(--c-glass-rgb),.05)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .endglass .num",
+  "old": "rgba(201,162,94,.28)",
+  "new": "rgba(var(--c-gold-rgb),.28)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ============ 弹窗 ============ */ #mask",
+  "old": "rgba(4,5,7,.76)",
+  "new": "rgba(var(--c-night-rgb),.76)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .dlg",
+  "old": "#12151b",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .dlg",
+  "old": "rgba(0,0,0,.7)",
+  "new": "rgba(var(--c-night-rgb),.7)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .btn.solid",
+  "old": "#14150f",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .btn.solid:hover",
+  "old": "#dcbb74",
+  "new": "var(--c-warm)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .btn.solid:hover",
+  "old": "#14150f",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .gl li",
+  "old": "rgba(255,255,255,.05)",
+  "new": "rgba(var(--t-paper-rgb),.05)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .gl li",
+  "old": "rgba(255,255,255,.02)",
+  "new": "rgba(var(--t-paper-rgb),.02)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .gl li.lock",
+  "old": "#5a564e",
+  "new": "var(--t-dim2)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .gl li.lock b",
+  "old": "#4a4740",
+  "new": "var(--t-dim2)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .spec li",
+  "old": "rgba(255,255,255,.045)",
+  "new": "rgba(var(--t-paper-rgb),.045)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #foot",
+  "old": "#4a4740",
+  "new": "var(--t-dim2)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #foot",
+  "old": "rgba(7,8,10,0)",
+  "new": "rgba(var(--c-night-rgb),0)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #foot",
+  "old": "rgba(7,8,10,.94)",
+  "new": "rgba(var(--c-night-rgb),.94)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ============ 揭示卡：人物立绘 / 历史档案（真实史料） ============ */ #rc",
+  "old": "rgba(4,5,7,.92)",
+  "new": "rgba(var(--c-night-rgb),.92)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rc-card",
+  "old": "rgba(201,162,94,.28)",
+  "new": "rgba(var(--c-gold-rgb),.28)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rc-card",
+  "old": "rgba(19,20,23,.97)",
+  "new": "rgba(var(--c-night-rgb),.97)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rc-card",
+  "old": "rgba(9,10,12,.99)",
+  "new": "rgba(var(--c-night-rgb),.99)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rc-card",
+  "old": "rgba(0,0,0,.72)",
+  "new": "rgba(var(--c-night-rgb),.72)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rc-k",
+  "old": "rgba(201,162,94,.74)",
+  "new": "rgba(var(--c-gold-rgb),.74)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rc-name i",
+  "old": "#8a857a",
+  "new": "var(--t-ink)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rc-role",
+  "old": "#8a857a",
+  "new": "var(--t-ink)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rc-cap",
+  "old": "#cdc8bc",
+  "new": "var(--t-paper)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rc-foot",
+  "old": "rgba(201,162,94,.52)",
+  "new": "rgba(var(--c-gold-rgb),.52)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .rc-foot i",
+  "old": "rgba(201,162,94,.8)",
+  "new": "rgba(var(--c-gold-rgb),.8)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 人物头像小签：常驻在场感 */ .rc-chip",
+  "old": "rgba(201,162,94,.52)",
+  "new": "rgba(var(--c-gold-rgb),.52)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* ===== ROAM3D inline CSS ===== */ /* ===============================",
+  "old": "#07080a",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 顶部：房间名 + 操作提示 */ #r3-bar",
+  "old": "rgba(10,12,15,.72)",
+  "new": "rgba(var(--c-night-rgb),.72)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 顶部：房间名 + 操作提示 */ #r3-bar",
+  "old": "rgba(201,162,94,.22)",
+  "new": "rgba(var(--c-gold-rgb),.22)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 模式切换按钮（挂在 HUD 里） */ .hb.r3-btn",
+  "old": "rgba(201,162,94,.5)",
+  "new": "rgba(var(--c-gold-rgb),.5)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › body.r3-on .hb.r3-btn",
+  "old": "#12100c",
+  "new": "var(--c-night)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 虚拟摇杆（移动端） */ #r3-stick",
+  "old": "rgba(201,162,94,.10)",
+  "new": "rgba(var(--c-gold-rgb),.10)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 虚拟摇杆（移动端） */ #r3-stick",
+  "old": "rgba(10,12,15,.5)",
+  "new": "rgba(var(--c-night-rgb),.5)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 虚拟摇杆（移动端） */ #r3-stick",
+  "old": "rgba(201,162,94,.3)",
+  "new": "rgba(var(--c-gold-rgb),.3)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #r3-nub",
+  "old": "rgba(201,162,94,.55)",
+  "new": "rgba(var(--c-gold-rgb),.55)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #r3-nub",
+  "old": "rgba(231,226,215,.5)",
+  "new": "rgba(var(--t-paper-rgb),.5)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #r3-nub",
+  "old": "rgba(201,162,94,.28)",
+  "new": "rgba(var(--c-gold-rgb),.28)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #r3-movehint",
+  "old": "rgba(166,160,148,.62)",
+  "new": "rgba(var(--t-ink-rgb),.62)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 3D 模式下压暗原 HUD 的品牌区，避免遮住 3D 画面 */ body.r3-on #hud",
+  "old": "rgba(7,8,10,.86)",
+  "new": "rgba(var(--c-night-rgb),.86)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 3D 模式下压暗原 HUD 的品牌区，避免遮住 3D 画面 */ body.r3-on #hud",
+  "old": "rgba(7,8,10,0)",
+  "new": "rgba(var(--c-night-rgb),0)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 底部字幕：像电影字幕一样浮在视野下沿，不挡画面、不是卡片 */ #r3-sub",
+  "old": "rgba(5,6,8,.62)",
+  "new": "rgba(var(--c-night-rgb),.62)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 底部字幕：像电影字幕一样浮在视野下沿，不挡画面、不是卡片 */ #r3-sub",
+  "old": "rgba(5,6,8,.88)",
+  "new": "rgba(var(--c-night-rgb),.88)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #r3-sub p",
+  "old": "rgba(0,0,0,.9)",
+  "new": "rgba(var(--c-night-rgb),.9)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #r3-lights button",
+  "old": "rgba(201,162,94,.4)",
+  "new": "rgba(var(--c-gold-rgb),.4)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #r3-lights button",
+  "old": "rgba(10,12,15,.72)",
+  "new": "rgba(var(--c-night-rgb),.72)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #r3-lights button[data-l=\"warm\"]",
+  "old": "rgba(224,184,119,.6)",
+  "new": "rgba(var(--c-warm-rgb),.6)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #r3-lights button[data-l=\"cold\"]",
+  "old": "rgba(139,178,210,.6)",
+  "new": "rgba(var(--c-cold-rgb),.6)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #r3-lights button[data-l=\"silent\"]",
+  "old": "rgba(136,146,160,.55)",
+  "new": "rgba(var(--t-ink-rgb),.55)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 空间锚点提示：走近门/物时浮现的一行小字 */ #r3-cue",
+  "old": "rgba(10,12,15,.78)",
+  "new": "rgba(var(--c-night-rgb),.78)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 空间锚点提示：走近门/物时浮现的一行小字 */ #r3-cue",
+  "old": "rgba(201,162,94,.3)",
+  "new": "rgba(var(--c-gold-rgb),.3)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #sn-sub,#sn-line",
+  "old": "rgba(5,6,8,.62)",
+  "new": "rgba(var(--c-night-rgb),.62)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #sn-sub,#sn-line",
+  "old": "rgba(5,6,8,.88)",
+  "new": "rgba(var(--c-night-rgb),.88)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › #sn-sub p,#sn-who,#sn-text",
+  "old": "rgba(0,0,0,.9)",
+  "new": "rgba(var(--c-night-rgb),.9)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .sn-light",
+  "old": "rgba(201,162,94,.4)",
+  "new": "rgba(var(--c-gold-rgb),.4)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .sn-light",
+  "old": "rgba(10,12,15,.72)",
+  "new": "rgba(var(--c-night-rgb),.72)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .sn-light[data-k=\"warm\"]",
+  "old": "rgba(224,184,119,.6)",
+  "new": "rgba(var(--c-warm-rgb),.6)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .sn-light[data-k=\"cold\"]",
+  "old": "rgba(139,178,210,.6)",
+  "new": "rgba(var(--c-cold-rgb),.6)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .sn-light[data-k=\"silent\"]",
+  "old": "rgba(136,146,160,.55)",
+  "new": "rgba(var(--t-ink-rgb),.55)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › .sn-light.on",
+  "old": "rgba(201,162,94,.2)",
+  "new": "rgba(var(--c-gold-rgb),.2)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 沉默倒计时会连续显示 8 秒，放在画面下三分之一处，不挡正中的玻璃罩与画 */ #sn-prompt",
+  "old": "rgba(10,12,15,.78)",
+  "new": "rgba(var(--c-night-rgb),.78)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › /* 沉默倒计时会连续显示 8 秒，放在画面下三分之一处，不挡正中的玻璃罩与画 */ #sn-prompt",
+  "old": "rgba(201,162,94,.3)",
+  "new": "rgba(var(--c-gold-rgb),.3)",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "<style> › :root",
+  "old": "--bg:var(--c-night); --bg2:var(--c-night); --panel:rgba(var(--c-night-rgb),.72); --panel2:rgba(var(--c-night-rgb),.86); --ink:var(--t-paper); --ink2:var(--t-ink); --dim:var(--t-dim); --dim2:var(--t-dim2); --gold:var(--c-gold); --gold2:var(--c-gold-d); --warm:var(--c-warm); --cold:var(--c-cold); --silent:var(--t-ink); --crack:var(--c-crack); --line:rgba(var(--c-gold-rgb),.18); --glass:var(--c-glass-veil);",
+  "new": "十色 token + 纸色阶 + --st-* 状态变量 + 兼容别名",
+  "spec": "index.html（分镜集）色卡十色"
+ },
+ {
+  "file": "index.html",
+  "where": "#depth 标记",
+  "old": "<div id=\"st-tint\"></div>",
+  "new": "<div id=\"st-tint\"></div>\n  <div id=\"st-lift\" aria-hidden=\"true\"></div>\n  <div id=\"st-key\" aria-hidden=\"true\"></div>",
+  "spec": "色温阶梯：暗部抬升层 + 主光层"
+ },
+ {
+  "file": "index.html",
+  "where": "#depth 标记",
+  "old": "<div id=\"st-fx\"   aria-hidden=\"true\"></div>",
+  "new": "<div id=\"st-fx\"   aria-hidden=\"true\"></div>\n  <div id=\"st-rim\"  aria-hidden=\"true\"></div>",
+  "spec": "光照逻辑：冷蓝应急灯轮廓层"
+ },
+ {
+  "file": "index.html",
+  "where": "#st-lift / #st-key / #st-rim",
+  "old": "#st-tint.silent{opacity:0}",
+  "new": "#st-tint.silent{opacity:0}\n/* ══ ART-PASS v20261212 · 色温阶梯三件套（分镜集六档）═══════════════\n   全部 static，只被 opacity 驱动（遵守 V-1）。\n   #st-lift  暗部抬升：黑位抬到能看见墙面转折，不许压成纯黑\n   #st-key   主光：钨丝暖光，自上偏左，随阶梯退暖\n   #st-rim   冷蓝应急灯：只勾地脚线与两侧边棱，不做均匀补光、不做顶光平铺 */\n#st-lift{\n  position:absolute;inset:0;pointer-events:none;mix-bl",
+  "spec": "色温阶梯六档 + 光照逻辑（钨丝打底、冷蓝勾轮廓）+ 暗部保留线脚"
+ },
+ {
+  "file": "index.html",
+  "where": "#st-fx::after",
+  "old": "background-size:120px 120px;background-repeat:repeat;\n  opacity:var(--stage-grain,0);",
+  "new": "background-size:var(--st-grain-px,120px) var(--st-grain-px,120px);background-repeat:repeat;\n  opacity:var(--stage-grain,0);",
+  "spec": "后期：分档颗粒（细 96px → 粗 220px）"
+ },
+ {
+  "file": "index.html",
+  "where": "#st-vig",
+  "old": "radial-gradient(120% 92% at 50% 42%,transparent 26%,rgba(var(--c-night-rgb),.62) 72%,rgba(var(--c-night-rgb),.93) 100%),\n    linear-gradient(180deg,rgba(var(--c-night-rgb),.86) 0%,rgba(var(--c-night-rgb),.30) 22%,rgba(var(--c-night-rgb),.40) 52%,rgba(var(--c-night-rgb),.90) 88%);",
+  "new": "linear-gradient(90deg,rgba(var(--c-crack-rgb),.05) 0%,transparent 1.6%,transparent 98.4%,rgba(var(--c-cold-rgb),.05) 100%),\n    radial-gradient(120% 92% at 50% 42%,transparent 30%,rgba(var(--c-night-rgb),.50) 74%,rgba(var(--c-night-rgb),.84) 100%),\n    linear-gradient(180deg,rgba(var(--c-night-rgb),",
+  "spec": "后期：轻微暗角 + 克制的色差（左右边缘 5% 暖红/冷蓝错位）"
+ },
+ {
+  "file": "index.html",
+  "where": "html.lowfx / html.fx-l5",
+  "old": "html.lowfx #st-tint{mix-blend-mode:normal;opacity:.34}",
+  "new": "html.lowfx #st-tint{mix-blend-mode:normal;opacity:.34}\n/* ART-PASS：L3 简合成 —— 新增三层同样摘掉混合模式并压低不透明度；L5 静态化摘掉纵深 */\nhtml.lowfx #st-key{mix-blend-mode:normal;opacity:calc(var(--st-warm,.88) * .26)}\nhtml.lowfx #st-rim{mix-blend-mode:normal;opacity:calc(var(--st-cold,.12) * .6)}\nhtml.lowfx #st-lift{mix-blen",
+  "spec": "禁改项保护：六级降级对新图层同样生效"
+ },
+ {
+  "file": "index.html",
+  "where": "#scene.nolight",
+  "old": "background:rgba(var(--c-night-rgb),.985);\n  border-color:transparent;border-radius:0;box-shadow:none;",
+  "new": "background:rgba(var(--c-night-rgb),.945);   /* ART-PASS：熄灯也保留一线线脚，不压成纯黑 */\n  border-color:transparent;border-radius:0;box-shadow:none;",
+  "spec": "暗部保留可辨识的建筑线脚，不许压成纯黑"
+ },
+ {
+  "file": "index.html",
+  "where": "#pane",
+  "old": "background:\n    linear-gradient(118deg,\n      rgba(var(--c-glass-rgb),.055) 0%,\n      rgba(var(--c-glass-rgb),0) 14%,\n      rgba(var(--t-paper-rgb),.028) 33%,\n      rgba(var(--c-glass-rgb),0) 47%,\n      rgba(var(--c-glass-rgb),.05) 78%,\n      rgba(var(--t-paper-rgb),.02) 100%);\n}",
+  "new": "background:\n    linear-gradient(118deg,\n      rgba(var(--c-glass-rgb),.055) 0%,\n      rgba(var(--c-glass-rgb),0) 14%,\n      rgba(var(--t-paper-rgb),.028) 33%,\n      rgba(var(--c-glass-rgb),0) 47%,\n      rgba(var(--c-glass-rgb),.05) 78%,\n      rgba(var(--t-paper-rgb),.02) 100%),\n    radial-gradient(4",
+  "spec": "玻璃母题：多层反光、内侧痕迹分层"
+ },
+ {
+  "file": "index.html",
+  "where": "#pane::after",
+  "old": "box-shadow:inset 0 0 190px rgba(var(--c-cold-rgb),.09), inset 0 0 60px rgba(var(--c-night-rgb),.35);",
+  "new": "box-shadow:\n    inset 0 0 0 1px rgba(var(--c-glass-rgb),.34),\n    inset 0 1px 0 rgba(var(--c-glass-rgb),.46),\n    inset 0 -1px 0 rgba(var(--c-glass-rgb),.16),\n    inset 0 0 190px rgba(var(--c-cold-rgb),.10), inset 0 0 60px rgba(var(--c-night-rgb),.35);",
+  "spec": "玻璃母题：边缘高光"
+ },
+ {
+  "file": "index.html",
+  "where": ".hs::before",
+  "old": "animation:hs-pulse 3.4s ease-in-out infinite;",
+  "new": "animation:hs-pulse 5.8s ease-in-out infinite;",
+  "spec": "UI 不抢画面：可点光点呼吸节奏放慢"
+ },
+ {
+  "file": "index.html",
+  "where": "@keyframes hs-pulse",
+  "old": "0%,100%{transform:scale(.86);opacity:.42}\n  50%{transform:scale(1.12);opacity:.92}",
+  "new": "0%,100%{transform:scale(.90);opacity:.50}\n  50%{transform:scale(1.08);opacity:.82}",
+  "spec": "UI 不抢画面：呼吸幅度收窄"
+ },
+ {
+  "file": "index.html",
+  "where": "#doorbar",
+  "old": "position:fixed;top:0;bottom:0;width:18%;background:var(--c-night);opacity:0;",
+  "new": "position:fixed;top:0;bottom:0;width:22%;opacity:0;\n  /* ART-PASS：门框暗带改成「暗带 + 一道鎏金光带」——房间之间用门洞与光带切转 */\n  background:linear-gradient(90deg,rgba(var(--c-night-rgb),0) 0%,rgba(var(--c-night-rgb),.55) 34%,rgba(var(--c-night-rgb),.94) 78%,rgba(var(--c-gold-rgb),.22) 95%,rgba(var(--c-gold-rgb),0) 100%);",
+  "spec": "转场的光带实现"
+ },
+ {
+  "file": "index.html",
+  "where": ".tt-main",
+  "old": "background:linear-gradient(180deg,var(--t-paper) 0%,var(--c-warm) 62%,var(--c-gold-d) 100%);",
+  "new": "background:linear-gradient(180deg,var(--t-paper) 0%,var(--c-warm) 52%,var(--c-gold-d) 100%);",
+  "spec": "排版与 UI：标题走衬线、强调色用暗金"
+ },
+ {
+  "file": "index.html",
+  "where": "h1–h4",
+  "old": "*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}",
+  "new": "*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}\n/* ART-PASS：标题层级统一衬线（h1–h4 及卡名），界面文字保持无衬线小字，不抢画面 */\nh1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:.04em;color:var(--t-paper)}\nh1 b,h2 b,h3 b,h4 b,em.gold{color:var(--c-gold)}",
+  "spec": "排版与 UI：标题走衬线、强调色用暗金"
+ },
+ {
+  "file": "index.html",
+  "where": "#depth",
+  "old": "transition:transform 140ms linear;\n}\n.st-img{",
+  "new": "transition:transform 240ms linear;   /* ART-PASS：环视更慢更稳 */\n}\n.st-img{",
+  "spec": "镜头语言：缓慢推拉与横向滑轨"
+ },
+ {
+  "file": "index.html",
+  "where": ".hs-layer",
+  "old": "transition:transform 140ms linear;      /* 与 #depth 同参数，两者同步转动 */",
+  "new": "transition:transform 240ms linear;      /* ART-PASS：与 #depth 同参数，两者同步转动 */",
+  "spec": "镜头语言：缓慢推拉与横向滑轨"
+ },
+ {
+  "file": "index.html",
+  "where": "STAGECSS + TEMP",
+  "old": "var STAGECSS = {\n  S0:{dim:0,   bloom:0,   dust:0,   grain:.06, hue:.08, pane:1.00},\n  S1:{dim:.06, bloom:.05, dust:.22, grain:.18, hue:.14, pane:1.06},\n  S2:{dim:.14, bloom:.22, dust:.38, grain:.34, hue:.26, pane:1.22},\n  S3:{dim:0,   bloom:0,   dust:0,   grain:0,   hue:0,   pane:null},\n  S4:{dim:.05, bloom:.06, dust:.30, grain:.42, hue:.20, pane:1.16},\n  S5:{dim:0,   bloom:.28, dust:0,   grain:0,   hue:.10, pane:1.",
+  "new": "/* ── ART-PASS v20261212 · 色温阶梯（分镜集六档）────────────────────────\n   2700K 暖黄 → 3400K 暖灰 → 4300K 青灰 → 5000K 冷灰 → 5600K 铅灰 → 熄灯。\n   每档五项：主光色温 k、暖冷占比 warm/cold、暗部抬升 lift、颗粒 grain/gpx、浮尘 dust。\n   熄灯档 warm=0，主光归零，不残留暖光。 */\nvar TEMP = {\n  K0:{name:'2700K 暖黄',k:2700,warm:.88,cold:.12,lift:.10,grain:.10,gpx:96, dust:.12},\n  K1:{name:'3400K 暖灰',k:3400,warm:.66,cold:.34,lift:.12,grain:.20,gpx:120,dust:.24},\n  K2:{name:'4300K 青灰'",
+  "spec": "色温阶梯六档（overview.md 四幕 + index.html 六档）"
+ },
+ {
+  "file": "index.html",
+  "where": "pushStage()",
+  "old": "var gBase = c.grain, pBase = (c.pane == null) ? VFX_MAX.pane : c.pane;",
+  "new": "var T = detectTemp(s), tC = TEMP[T];\n  var gBase = Math.max(c.grain, tC.grain), pBase = (c.pane == null) ? VFX_MAX.pane : c.pane;",
+  "spec": "色温阶梯：颗粒强度按档取值"
+ },
+ {
+  "file": "index.html",
+  "where": "pushStage()",
+  "old": "if(!force && !changed && Math.abs(prog01 - VFX_LAST.prog) < 0.02\n            && Math.abs(sil01 - VFX_LAST.sil) < 0.02) return;",
+  "new": "if(!force && !changed && T === VFX_TEMP && Math.abs(prog01 - VFX_LAST.prog) < 0.02\n            && Math.abs(sil01 - VFX_LAST.sil) < 0.02) return;\n  VFX_TEMP = T;",
+  "spec": "色温阶梯：档位变化也触发重绘"
+ },
+ {
+  "file": "index.html",
+  "where": "pushStage()",
+  "old": "r.setProperty('--stage-dust',  (c.dust  * (1 - 0.45 * sil01)).toFixed(3));",
+  "new": "r.setProperty('--stage-dust',  (tC.dust * (1 - 0.45 * sil01)).toFixed(3));   /* 浮尘密度按档 */",
+  "spec": "色温阶梯：浮尘密度按档"
+ },
+ {
+  "file": "index.html",
+  "where": "pushStage()",
+  "old": "r.setProperty('--stage-pane',  VFX_MAX.pane.toFixed(3));",
+  "new": "r.setProperty('--stage-pane',  VFX_MAX.pane.toFixed(3));\n  /* ART-PASS：色温阶梯六档 —— 主光色温、暖冷占比、暗部抬升、颗粒尺度一并写入 */\n  r.setProperty('--st-warm',     tC.warm.toFixed(3));\n  r.setProperty('--st-cold',     tC.cold.toFixed(3));\n  r.setProperty('--st-lift',     tC.lift.toFixed(3));\n  r.setProperty('--st-lift-c',",
+  "spec": "色温阶梯：五项同时改"
+ },
+ {
+  "file": "index.html",
+  "where": "applyLight()",
+  "old": "stageEl.classList.toggle('dark', light === 'silent');\n}",
+  "new": "stageEl.classList.toggle('dark', light === 'silent');\n  try{ pushStageSched(false, false); }catch(e){}   /* ART-PASS：换光后重算色温档（熄灯不留暖光） */\n}",
+  "spec": "色温阶梯：熄灯提问也进入熄灯档"
+ },
+ {
+  "file": "index.html",
+  "where": "window.__FX",
+  "old": "reduced: function(){ return MOTION_REDUCED; }\n};",
+  "new": "reduced: function(){ return MOTION_REDUCED; },\n  temp: function(){ return VFX_TEMP; },          /* ART-PASS：当前色温档 K0–K4 / OFF */\n  kelvin: function(){ return TEMP[VFX_TEMP]; }\n};",
+  "spec": "验收接口：读当前色温档"
+ },
+ {
+  "file": "index.html",
+  "where": "r3engine › buildScene()",
+  "old": "function buildScene(){\n  R.scene=new THREE.Scene();\n  R.scene.background=new THREE.Color(0x07080a);\n  R.scene.fog=new THREE.FogExp2(0x07080a,0.024);\n  // 夜展厅灯光：环境弱光 + 每房间暖射灯（随阶段联动）\n  var amb=new THREE.AmbientLight(0x4a5464,0.72); R.scene.add(amb); R.lights={amb:amb};\n  var hemi=new THREE.HemisphereLight(0x7c8ca6,0x1a1410,0.46); R.scene.add(hemi); R.lights.hemi=hemi;\n  Object.keys(ROOMS).forEach(function(k){\n    var i",
+  "new": "function buildScene(){\n  R.scene=new THREE.Scene();\n  R.scene.background=new THREE.Color(0x07080a);\n  R.scene.fog=new THREE.FogExp2(0x07080a,0.024);\n  /* ART-PASS v20261212 · 光位（分镜集：低照度钨丝暖光打底 + 冷蓝应急灯只勾轮廓）\n     · 补光：冷蓝环境光，低强度，只负责把暗部抬到能看见墙面转折，不铺面。\n     · 主光：每间一盏钨丝射灯，从「上偏西」斜打，不再是顶光平铺。\n     · 轮廓：一盏低角度冷蓝平行光（应急灯方向），只勾肩线、地脚线、器物边棱。 */\n  var amb=new THREE.AmbientLight(0x8bb2d2,0.18); R.scene.add(amb); R.lights={amb:amb};\n  va",
+  "spec": "光照逻辑：斜打主光 + 冷蓝轮廓光，不顶光平铺"
+ },
+ {
+  "file": "index.html",
+  "where": "r3engine › applyStageLight()",
+  "old": "/* ---------- 阶段灯光联动 ---------- */\nfunction applyStageLight(){\n  if(!R.ready||!R.lights) return;\n  var dim=0,hue=0;\n  try{\n    var cs=getComputedStyle(document.documentElement);\n    dim=parseFloat(cs.getPropertyValue('--stage-dim'))||0;\n    hue=parseFloat(cs.getPropertyValue('--stage-hue'))||0;\n  }catch(e){}\n  var dark=document.body.classList.contains('lightsout')||\n           document.getElementById('stage').classLi",
+  "new": "/* ---------- 阶段灯光联动（ART-PASS：按色温阶梯六档）---------- */\nvar _artWarm = new THREE.Color(0xe0b877), _artCold = new THREE.Color(0x8bb2d2);\nfunction applyStageLight(){\n  if(!R.ready||!R.lights) return;\n  var warm=0.88,cold=0.12,lift=0.10, dark=false;\n  try{\n    var cs=getComputedStyle(document.documentElement), f=function(k,d){ var v=parseFloat(cs.getPropertyValue(k)); return isNaN(v)?d:v; };\n    warm=f('--st-warm',.88); col",
+  "spec": "色温阶梯：三维灯光按六档同步"
+ },
+ {
+  "file": "index.html",
+  "where": "r3engine › loadModel()",
+  "old": "o.material.envMapIntensity = 0.5;",
+  "new": "o.material.envMapIntensity = 0.5;\n          try{ artMaterials(o); }catch(err){}      /* ART-PASS：材质包浆 */",
+  "spec": "材质包浆：鎏金线脚、铜件、旧木、纸张"
+ },
+ {
+  "file": "index.html",
+  "where": "r3engine › loadModel()",
+  "old": "cb(true);\n    }, function(err){ console.warn('GLB parse failed',err); cb(false); });",
+  "new": "try{ artGlass(R); }catch(err){}\n      cb(true);\n    }, function(err){ console.warn('GLB parse failed',err); cb(false); });",
+  "spec": "玻璃母题：边棱高光 / 内侧痕迹 / 人物倒影"
+ },
+ {
+  "file": "index.html",
+  "where": "r3engine › buildHotspots()",
+  "old": "new THREE.MeshBasicMaterial({color:0x9fd8ff,transparent:true,opacity:.92,depthTest:false})",
+  "new": "new THREE.MeshBasicMaterial({color:0xb0cee8,transparent:true,opacity:.80,depthTest:false})",
+  "spec": "色板 token 化：玻璃青"
+ },
+ {
+  "file": "index.html",
+  "where": "r3engine › syncSeen()",
+  "old": "m.material.color.setHex(seen?0x8a7140:0x9fd8ff);\n    m.material.opacity=seen?.55:.92;",
+  "new": "m.material.color.setHex(seen?0x8a7140:0xb0cee8);\n    m.material.opacity=seen?.55:.80;",
+  "spec": "色板 token 化：玻璃青 / 暗金暗部"
+ },
+ {
+  "file": "index.html",
+  "where": "r3engine › loop()",
+  "old": "m.userData.t+=dt*2.4;\n    m.scale.setScalar(1+Math.sin(m.userData.t)*0.16);",
+  "new": "m.userData.t+=dt*1.05;                           /* ART-PASS：呼吸放慢、幅度收窄 */\n    m.scale.setScalar(1+Math.sin(m.userData.t)*0.08);",
+  "spec": "UI 不抢画面：可点光点呼吸节奏放慢"
+ },
+ {
+  "file": "index.html",
+  "where": "r3engine › loop()",
+  "old": "updateCamera(dt);\n  R.hotspots.forEach(function(m){",
+  "new": "updateCamera(dt);\n  if(R.frame%20===0) artPollStage();             /* ART-PASS：色温阶梯 → 三维灯光 */\n  try{ artUpdateGlass(R); }catch(e){}          /* ART-PASS：玻璃里的人物倒影 */\n  R.hotspots.forEach(function(m){",
+  "spec": "玻璃母题：倒影随视点 / 色温阶梯同步"
+ },
+ {
+  "file": "index.html",
+  "where": "r3engine › 新增 ART 段",
+  "old": "window.R3={",
+  "new": "/* ==========================================================================\n   ART-PASS v20261212 —— 三维侧美术：材质包浆 / 玻璃反射 / 分档灯光同步\n   只改绘制与灯光，不碰模型几何、热点语义、行走与叙事。\n   ========================================================================== */\nvar ART = {noise:null, glass:null, sig:''};\nvar ART_C = {wa",
+  "spec": "材质包浆 / 玻璃母题 / 分档灯光"
+ },
+ {
+  "file": "index.html",
+  "where": "app › 信任裂纹 SVG",
+  "old": "stroke=\"rgba(210,110,86,.9)\"",
+  "new": "stroke=\"#b4523f\"",
+  "spec": "色板 token 化：裂纹红"
+ },
+ {
+  "file": "index.html",
+  "where": "app › 信任裂纹 SVG",
+  "old": "stroke=\"rgba(210,110,86,.6)\"",
+  "new": "stroke=\"#b4523f\" stroke-opacity=\".6\"",
+  "spec": "色板 token 化：裂纹红"
+ },
+ {
+  "file": "index.html",
+  "where": "r3hook › cssText",
+  "old": "background:rgba(10,12,15,.95);border:1px solid rgba(201,162,94,.5);color:#e7e2d7;",
+  "new": "background:rgba(var(--c-night-rgb),.95);border:1px solid rgba(var(--c-gold-rgb),.5);color:var(--t-paper);",
+  "spec": "色板 token 化"
+ },
+ {
+  "file": "index.html",
+  "where": "r3engine › window.R3",
+  "old": "debugInfo:function(){return {monaMesh:R.debug.monaMesh||null,monaTextured:!!R.debug.monaTextured,monaErr:R.debug.monaErr||null,on:R.on,ready:R.ready};},",
+  "new": "debugInfo:function(){return {monaMesh:R.debug.monaMesh||null,monaTextured:!!R.debug.monaTextured,monaErr:R.debug.monaErr||null,on:R.on,ready:R.ready};},\n  /* ART-PASS：只读验收探针 —— 玻璃层与分档灯光的当前状态 */\n  art:function(){var mn=R.scene?R.scene.getObjectByName('mona_canvas'):null, mm=mn&&mn.material, uv=mn&&mn",
+  "spec": "验收探针（只读）"
+ },
+ {
+  "file": "index.html",
+  "where": ".brand .ver",
+  "old": "<span class=\"ver\">v20261210</span>",
+  "new": "<span class=\"ver\">v20261212</span>",
+  "spec": "版本戳"
+ },
+ {
+  "file": "index.html",
+  "where": ".tt-ver",
+  "old": "v20261210 · 史实订正 · 六级降级",
+  "new": "v20261212 · 夜巡分镜美术对位 · 史实订正 · 六级降级",
+  "spec": "版本戳"
+ }
+]

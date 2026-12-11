@@ -2,7 +2,7 @@
 
 本仓库是 [tonight-the-glass-holds-opt](https://lee-yu-lo.github.io/tonight-the-glass-holds-opt/) v20261210 的**美术层**改写版，依据《今晚玻璃还在，但信任碎了》夜巡第一人称二次分镜集（30 格 / 四幕 / 六档色温）对位。原仓库未改动；要替换上线，把本仓库的 `index.html` 覆盖过去即可。
 
-- 线上地址：（见仓库 About / Pages）
+- 线上地址：**https://lee-yu-lo.github.io/tonight-the-glass-holds-art/**（微信可直接打开；首屏版本戳 `v20261212`，看到它就是本版）
 - 改了什么：见 [`changes.md`](changes.md)（逐条「文件 / 选择器或函数 / 原值 / 新值 / 对应规格」）
 - 一行结论：**色板、色温、玻璃、颗粒、暗部五项全部达标**
 
